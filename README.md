@@ -1,6 +1,6 @@
 # Critical localization and spectral scaling of an anisotropic arctangent flat-band lattice
 
-**Research archive v0.1.0 · December 2026** · [中文说明](README.zh-CN.md)
+**Research archive v0.1.0 · December 2026** · [中文说明](README.zh-CN.md) · [中文说明](README.zh-CN.md)
 
 This project develops an analytical critical spectral theory for the nearest-neighbor square lattice with an anisotropic arctangent onsite potential, as specified in Eqs. (12) and (19) of A. Mallick and A. Andreanov, *Physical Review B* **111**, 014201 (2025), [DOI](https://doi.org/10.1103/PhysRevB.111.014201), [arXiv:2409.11336](https://arxiv.org/abs/2409.11336). It addresses the arctangent localization problem discussed in Sec. IV.B, not the classification of every bounded anisotropic potential.
 
@@ -17,7 +17,7 @@ This work was completed with the assistance of OpenAI Codex.
 
 ## Model and principal conclusions
 
-With hopping set to one, longitudinal coordinate $z=n_1+n_2$, transverse momentum $k\in[-\pi,\pi]$, and fixed width $\xi>0$, the fiber operator is
+With hopping set to one, longitudinal coordinate $z=n_1+n_2$, transverse momentum $k\in[-\pi,\pi]$, positive coupling $\lambda>0$, and fixed width $\xi>0$, the fiber operator is
 
 $$ (H_k\psi)_z=\lambda\arctan(z/\xi)\psi_z-J_k(\psi_{z+1}+\psi_{z-1}),\qquad J_k=2|\cos(k/2)|. $$
 
@@ -31,9 +31,9 @@ Write $c_0=4\xi/\pi$, $\epsilon=\lambda/(4J/\pi)-1$, $d=\lambda\pi/4-J$ and $\de
 $$ \Delta^2=\frac{32d^3}{c_0^2J}\left[1-\left(\frac{5}{2J}+\frac{10}{c_0^2J}\right)d+O(d^{3/2}\log(1/d))\right]. $$
 
 - For every fixed $\xi>0$, sufficiently close to the transition on the supercritical side, the two-dimensional minimum is uniquely at $k=0$. The curvature satisfies $K_\delta\sim(3\sqrt{2}/c_0)\sqrt\delta$. A separate strong-coupling theorem is also recorded; the entire intermediate coupling interval is not classified.
-- At the scale $E_*=8\sqrt{2}\,\delta^{3/2}/c_0$, the integrated positive spectral count per transverse cell satisfies
+- At the scale $E_*=8\sqrt{2}\,\delta^{3/2}/c_0$, the integrated positive spectral count per transverse cell below energy $xE_*$ (denoted $N_\delta(xE_*)$) satisfies
 
-$$ \frac{N_\delta(x)}{\sqrt\delta}\longrightarrow\frac1\pi\sum_{1\le j<x}\sqrt{8[(x/j)^{2/3}-1]}. $$
+$$ \frac{N_\delta(xE_*)}{\sqrt\delta}\longrightarrow\frac1\pi\sum_{1\le j<x}\sqrt{8[(x/j)^{2/3}-1]}. $$
 
   At the actual lowest edge $D_\delta$, the density behaves as $1/(\pi\sqrt{2K_\delta s})$ for energy $D_\delta+s$ as $s\downarrow0$. Its coefficient diverges as $\delta^{-1/4}$.
 
@@ -51,7 +51,9 @@ This archive is not a peer-reviewed publication or a complete priority certifica
 
 ## Related research
 
-[anisotropic-flatband-cls (CLS35)](https://github.com/Quantum4242/anisotropic-flatband-cls) studies a different odd potential with infinite-range hopping and an exact real-space compact eigenstate. The two projects share the motivating paper, but neither is an update to the other's Hamiltonian or proof. This repository does not claim compact support for the arctangent zero mode.
+[anisotropic-flatband-cls (CLS35)](https://github.com/Quantum4242/anisotropic-flatband-cls) is the independent companion study motivated by the same PRB article. It constructs a 35-site zero-energy eigenstate supported in both real-space coordinates for a designed odd potential with an infinite-range, absolutely summable hopping kernel. Its integrated Lean theorem concerns that construction and connectivity.
+
+The present follow-up addresses a different question posed in Sec. IV.B: the localization transition and critical spectrum of the article's specified nearest-neighbor arctangent model. Square-summability along the field direction is not compact support in the full two-dimensional lattice. Neither study is a new version of the other's Hamiltonian; the CLS35 Lean audit does not certify the present critical asymptotic results, and this study does not claim a CLS in the arctangent model.
 
 ## Contents
 
