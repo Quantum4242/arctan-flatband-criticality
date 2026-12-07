@@ -2,13 +2,18 @@
 
 **研究归档 v0.1.0 · 2026年12月** · [English](README.md)
 
-> **归档状态：** 当前仓库为项目介绍，完整 v0.1.0 论文、证明、配图、复现程序与阶段性 Lean 源码已准备，尚未上传。
-
 本项目研究 Mallick 与 Andreanov, *Physical Review B* **111**, 014201 (2025) 中式 (12)、(19) 指定的最近邻 $(1,1)$ 反正切势模型，回应原论文第 IV.B 节的局域化转变解析问题，而非所有有界各向异性势的完整分类。[DOI](https://doi.org/10.1103/PhysRevB.111.014201) · [原文](https://arxiv.org/abs/2409.11336)。
 
 ## AI 辅助声明
 
 本研究工作由 OpenAI Codex 辅助完成。
+
+## 论文及研究材料
+
+- [中文论文 PDF](papers/paper-zh.pdf) · [中文 LaTeX 源码](papers/paper-zh.tex)
+- [英文论文 PDF](papers/paper-en.pdf) · [英文 LaTeX 源码](papers/paper-en.tex)
+- [完整研究记录、证明及原始程序](research/README.md) · [科学结项审计](research/scientific-closure-audit.md)
+- [成果与证明映射](docs/RESULTS.md) · [复现指南](docs/REPRODUCIBILITY.md) · [文献与范围](docs/LITERATURE.md)
 
 ## 主要研究成果
 
@@ -32,12 +37,20 @@ $$ \frac{N_\delta(xE_*)}{\sqrt\delta}\longrightarrow\frac1\pi\sum_{1\le j<x}\sqr
 
 真实最低带边 $D_\delta$ 处，$\rho(D_\delta+s)\sim1/(\pi\sqrt{2K_\delta s})$，其反平方根奇异性的振幅按 $\delta^{-1/4}$ 发散。
 
+![晶格几何与精确阈值](figures/01_model.png)
+
+![二维低能谱与积分态数](figures/06_transverse.png)
+
 ## 研究状态
 
-解析结果已进行项目内部科学复核。两段窄耦合区间另有计算机辅助区间证书，其余数值对照为浮点检验。Lean 形式化尚处于阶段性开发，主要临界定理尚未通过完整 Lean 验证。当前不声称外部同行评审或完整优先权核查已经完成。全超临界耦合区间的最低动量唯一性仍开放，近临界邻域的显式宽度也未量化。
+解析结果已进行项目内部科学复核。两段窄耦合区间另有计算机辅助区间证书，其余数值对照为浮点检验。Lean 形式化尚处于阶段性开发，主要临界定理尚未通过完整 Lean 验证；详见[形式化状态](formalization/README.md)。当前不声称外部同行评审或完整优先权核查已经完成。全超临界耦合区间的最低动量唯一性仍开放，近临界邻域的显式宽度也未量化。
 
 ## 与 CLS35 的关系
 
 [原 CLS35 项目](https://github.com/Quantum4242/anisotropic-flatband-cls) 研究特殊多共振层奇势与无限程、绝对可和跃迁下的 35 格点完整实空间紧致局域态。其 Lean 整合定理针对该构造及连通性。
 
 本项目则针对原论文指定的最近邻反正切模型，研究场方向平方可和性、局域化临界行为与谱隔离。两者是同一文献背景下的互补研究，不是同一模型的版本迭代；原 CLS35 的 Lean 验证不认证本项目的临界谱结论，本项目亦不主张反正切模型存在完整二维实空间 CLS。
+
+## 引用及归档
+
+论文未填写作者、单位或邮箱；引用可暂以题名、版本号和仓库链接或提交号标识。归档未自行选定授权许可。

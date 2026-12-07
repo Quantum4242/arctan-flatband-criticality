@@ -1,6 +1,6 @@
 # Critical localization and spectral scaling of an anisotropic arctangent flat-band lattice
 
-**Research archive v0.1.0 · December 2026** · [中文说明](README.zh-CN.md) · [中文说明](README.zh-CN.md)
+**Research archive v0.1.0 · December 2026** · [中文说明](README.zh-CN.md)
 
 This project develops an analytical critical spectral theory for the nearest-neighbor square lattice with an anisotropic arctangent onsite potential, as specified in Eqs. (12) and (19) of A. Mallick and A. Andreanov, *Physical Review B* **111**, 014201 (2025), [DOI](https://doi.org/10.1103/PhysRevB.111.014201), [arXiv:2409.11336](https://arxiv.org/abs/2409.11336). It addresses the arctangent localization problem discussed in Sec. IV.B, not the classification of every bounded anisotropic potential.
 
