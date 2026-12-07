@@ -1,0 +1,15 @@
+tau=-2.4 D=-0.497829692 C=-0.034533553 Cprime=+0.014494876 K=+0.054942667 deltaK=+2.14e-07 coeff_mu=+1.55830127
+M=  311993 observed=2.592979566 prior_residual=+0.01396 residual_over_mu=+1.7548005 corrected_residual=+0.00156322 G=+0.640073/+0.661239
+M= 2495939 observed=2.855917396 prior_residual=+0.00657459 residual_over_mu=+1.6528745 corrected_residual=+0.000376181 G=+0.650381/+0.661239
+M=19967503 observed=3.144853765 prior_residual=+0.00317581 residual_over_mu=+1.5968186 corrected_residual=+7.66045e-05 G=+0.655613/+0.661239
+M=159740027 observed=3.456989653 prior_residual=+0.00155717 residual_over_mu=+1.5659156 corrected_residual=+7.57186e-06 G=+0.658098/+0.661239
+tau=+0.6 D=-0.115921167 C=+0.041354604 Cprime=+0.031435690 K=-0.032956101 deltaK=+2.19e-07 coeff_mu=-0.12140048
+M=  311993 observed=3.271455507 prior_residual=-0.000263806 residual_over_mu=-0.0331610 corrected_residual=+0.000701975 G=-0.035227/+0.000114
+M= 2495939 observed=3.631041123 prior_residual=-0.000179468 residual_over_mu=-0.0451188 corrected_residual=+0.000303423 G=-0.017326/+0.000114
+M=19967503 observed=4.003507099 prior_residual=-0.000114999 residual_over_mu=-0.0578223 corrected_residual=+0.000126446 G=-0.008650/+0.000114
+M=159740027 observed=4.386370802 prior_residual=-6.97472e-05 residual_over_mu=-0.0701388 corrected_residual=+5.09755e-05 G=-0.004630/+0.000114
+tau=+2.8 D=-0.000974771 C=+0.067147397 Cprime=+0.000485060 K=-0.037994916 deltaK=+1.67e-07 coeff_mu=-0.59983966
+M=  311993 observed=3.478766347 prior_residual=-0.00460222 residual_over_mu=-0.5785081 corrected_residual=+0.0001697 G=-0.003431/-0.020011
+M= 2495939 observed=3.868700620 prior_residual=-0.00230071 residual_over_mu=-0.5784068 corrected_residual=+8.5253e-05 G=-0.010675/-0.020011
+M=19967503 observed=4.271847959 prior_residual=-0.00115644 residual_over_mu=-0.5814650 corrected_residual=+3.65442e-05 G=-0.014905/-0.020011
+M=159740027 observed=4.682816872 prior_residual=-0.000581886 residual_over_mu=-0.5851526 corrected_residual=+1.46051e-05 G=-0.017405/-0.020011

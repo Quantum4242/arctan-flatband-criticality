@@ -1,0 +1,39 @@
+tau=-3.25 D=-0.576247788 C=-0.045354283
+M= 147457 j=1 actual=1.237128429 first_err=-0.0665514 second_err=+0.01291 polynomial_err=-0.000285188
+M= 147457 j=2 actual=2.473836391 first_err=-0.133523 second_err=+0.0253994 polynomial_err=-0.000990843
+M= 147457 j=3 actual=3.709699961 first_err=-0.20134 second_err=+0.0370445 polynomial_err=-0.00254089
+M= 147457 LIPR=2.413412720 first_err=-0.0564217 second_err=+0.0255573
+M= 524287 j=1 actual=1.191323654 first_err=-0.041039 second_err=+0.00658787 polynomial_err=-0.00015759
+M= 524287 j=2 actual=2.382450023 first_err=-0.0822752 second_err=+0.0129784 polynomial_err=-0.000512464
+M= 524287 j=3 actual=3.573180756 first_err=-0.123907 second_err=+0.0189734 polynomial_err=-0.00126298
+M= 524287 LIPR=2.556606497 first_err=-0.0407867 second_err=+0.015699
+M=1835009 j=1 actual=1.154863930 first_err=-0.0258022 second_err=+0.00340641 polynomial_err=-8.68184e-05
+M=1835009 j=2 actual=2.309632646 first_err=-0.0516995 second_err=+0.0067176 polynomial_err=-0.00026885
+M=1835009 j=3 actual=3.464211374 first_err=-0.0777869 second_err=+0.00983881 polynomial_err=-0.00064087
+M=1835009 LIPR=2.708588117 first_err=-0.0293376 second_err=+0.00987864
+tau=+0.85 D=-0.084985176 C=+0.048734251
+M= 147457 j=1 actual=1.049741495 first_err=+0.0141652 second_err=+9.77528e-06 polynomial_err=+0.00118564
+M= 147457 j=2 actual=2.101001753 first_err=+0.0298491 second_err=+0.00153831 polynomial_err=+0.00389005
+M= 147457 j=3 actual=3.155196021 first_err=+0.0484671 second_err=+0.00600086 polynomial_err=+0.00952846
+M= 147457 LIPR=3.198943430 first_err=+0.0260669 second_err=-0.0014769
+M= 524287 j=1 actual=1.037718868 first_err=+0.00911601 second_err=+9.53423e-06 polynomial_err=+0.000606598
+M= 524287 j=2 actual=2.076212461 first_err=+0.0190068 second_err=+0.000793793 polynomial_err=+0.00198792
+M= 524287 j=3 actual=3.116219657 first_err=+0.0304111 second_err=+0.00309166 polynomial_err=+0.00488285
+M= 524287 LIPR=3.420548337 first_err=+0.018292 second_err=-0.00105893
+M=1835009 j=1 actual=1.029011176 first_err=+0.00592263 second_err=+6.99377e-06 polynomial_err=+0.000315232
+M=1835009 j=2 actual=2.058424588 first_err=+0.0122475 second_err=+0.000416223 polynomial_err=+0.0010327
+M=1835009 j=3 actual=3.088628797 first_err=+0.0193631 second_err=+0.00161625 polynomial_err=+0.00254097
+M=1835009 LIPR=3.644444092 first_err=+0.0128474 second_err=-0.000756921
+tau=+3.5 D=-0.000092728 C=+0.067281504
+M= 147457 j=1 actual=1.054111838 first_err=+0.0540744 second_err=-0.00258581 polynomial_err=+0.000456329
+M= 147457 j=2 actual=2.108234720 first_err=+0.10816 second_err=-0.00516058 polynomial_err=+0.000923702
+M= 147457 j=3 actual=3.162390983 first_err=+0.162279 second_err=-0.00770196 polynomial_err=+0.00142446
+M= 147457 LIPR=3.364537727 first_err=+0.108919 second_err=-0.00745398
+M= 524287 j=1 actual=1.035363579 first_err=+0.0353332 second_err=-0.0010779 polynomial_err=+0.000203392
+M= 524287 j=2 actual=2.070735452 first_err=+0.0706748 second_err=-0.0021475 polynomial_err=+0.000415078
+M= 524287 j=3 actual=3.106127370 first_err=+0.106036 second_err=-0.00319706 polynomial_err=+0.000646809
+M= 524287 LIPR=3.590078438 first_err=+0.0774385 second_err=-0.00482718
+M=1835009 j=1 actual=1.023253070 first_err=+0.0232284 second_err=-0.00045845 polynomial_err=+9.07626e-05
+M=1835009 j=2 actual=2.046510733 first_err=+0.0464615 second_err=-0.000912307 polynomial_err=+0.000186119
+M=1835009 j=3 actual=3.069780209 first_err=+0.0697063 second_err=-0.00135435 polynomial_err=+0.000293288
+M=1835009 LIPR=3.821413734 first_err=+0.0549381 second_err=-0.00316025

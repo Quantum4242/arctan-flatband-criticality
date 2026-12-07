@@ -1,0 +1,12 @@
+lambda=103/40 xi=5 M=1800 h=7.62939453125e-06
+infinite gap at J=2 in 0.0020729195612624873 0.0020729195652624873
+upper bound for derivative of gap squared on [2-h,2] -0.0004803245117957345
+upper bound throughout lambda interval -0.00046324000039645274
+certified overlapping intervals covering [0,2-h] 303
+certified lambda radius 1e-8
+lambda=51/20 xi=5 M=7500 h=1.1920928955078125e-07
+infinite gap at J=2 in 9.119213818956166e-05 9.119214218956167e-05
+upper bound for derivative of gap squared on [2-h,2] -7.57870573316538e-06
+upper bound throughout lambda interval -7.098011109865354e-06
+certified overlapping intervals covering [0,2-h] 1000
+certified lambda radius 1e-10

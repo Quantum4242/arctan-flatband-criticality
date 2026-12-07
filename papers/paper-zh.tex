@@ -1,0 +1,554 @@
+\documentclass[UTF8,11pt,a4paper,scheme=chinese,fontset=fandol]{ctexart}
+\usepackage{newtxtext,newtxmath}
+
+\usepackage[a4paper,margin=23mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{amsmath,bm,mathtools,graphicx,booktabs,array,caption,placeins,hyperref,xcolor,fancyhdr}
+\hypersetup{hidelinks,pdfauthor={},pdfsubject={Research manuscript, v0.1.0},pdfcreator={LaTeX}}
+\captionsetup{font=small,labelfont=bf,justification=justified,singlelinecheck=false,skip=5pt}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{14pt}
+\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.18}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Ai}{Ai}
+\DeclareMathOperator{\Bi}{Bi}
+\DeclareMathOperator{\IPR}{IPR}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\arctanh}{arctanh}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{.92}\renewcommand{\bottomfraction}{.85}\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.75}
+\ctexset{section={format=\Large\bfseries,name={,},number=\arabic{section}},subsection={format=\large\bfseries},appendix={number=\Alph{section}}}
+\fancyhead[L]{\small 各向异性反正切势平带晶格的局域化与临界谱标度}
+\hypersetup{pdftitle={各向异性反正切势平带晶格的局域化与临界谱标度}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 各向异性反正切势平带晶格的局域化与临界谱标度\par}
+\vspace{5pt}{\small 研究稿 \textperiodcentered\ v0.1.0 \textperiodcentered\ 2026年12月\par}
+\end{center}
+\vspace{3pt}\noindent\textbf{摘要：} 本文研究 Mallick 和 Andreanov [Phys. Rev. B \textbf{111}, 014201 (2025)] 提出的沿对角方向施加反正切势的最近邻方格晶格模型。横向 Fourier 变换将体系化为一族一维 Jacobi 算子。零能本征态平方可和的充要条件是势强超过与动量有关的阈值，临界纤维本身不存在平方可和零模。离散振荡区和 Airy 转折区估计区分指数尾长与转折距离，导出含对数修正的逆参与率、有限部及有限尺寸交叉标度。以可精确处理的离散 Coulomb 递推作为参照，获得正谱隙的次阶展开；结合变分凹性不等式，证明充分近临界时二维最低正激发唯一位于零横向动量。进一步得到谱隙的 $3/2$ 临界指数、曲率的 $1/2$ 临界指数、低能积分态数以及最低带边反平方根态密度的振幅按 $\delta^{-1/4}$ 发散。结论针对指定的 $(1,1)$ 反正切模型，不声称适用于所有有界势。数值检验明确区分有限链计算、解析估计和区间证书。
+
+\smallskip\noindent\textbf{关键词：} 平带；各向异性势；Jacobi 算子；局域化转变；Airy 转折点；离散 Coulomb 递推。
+
+\section{引言}\label{sec:intro}
+
+各向异性格点势破坏沿场方向的平移对称性，同时保留横向的平移对称性。每个横向动量纤维的能谱反射对称性为零能平带的出现提供了机制。文献~\cite{mallick} 对若干不同势函数研究了奇数有限体系的零能级及其局域化性质。在反正切势情形，作者利用参与熵和有限尺寸标度给出动量相关局域化转变的数值证据；其第 IV.B 节指出当时尚缺这一有界势模型的解析论证。本文关注该转变在无限体积极限中的谱意义，以及临界附近的激发谱结构。
+
+奇数有限链必有零模，但有限体系的零本征值并不必然成为无限链的点谱本征值。若本质谱隙中存在离散能级，零到本质谱的距离也不能替代真实的正激发谱隙。这两点构成本文研究的出发点。首先确定严格的局域化阈值，再分析参与矩、离散激发及二维谱投影的不同标度。谱隙证明采用精确可处理的 Coulomb 尾部作为比较工具，而非更换物理模型。Airy 渐近和 Coulomb--Pollaczek 递推均为既有数学工具~\cite{dlmf,wang,luck,abram}；本文的研究贡献在于这些结构在反正切纤维中的定量实现及相应二维推论。
+
+全文固定反正切格点势和最近邻跃迁。其他场方向、任意有界奇势，以及不同长程跃迁模型中的紧致局域态均不属于本文的研究范围。
+
+\section{模型与零能局域化的精确转变}\label{sec:model}
+
+取原方格晶格跃迁幅度为能量单位。在直角坐标 $(n_1,n_2)\in\Z^2$ 中定义 $z=n_1+n_2$、$\eta=n_2$，格点势为 $V_z=\lambda\arctan(z/\xi)$，其中 $\lambda>0$，$\xi>0$ 固定。对 $\eta$ 作 Fourier 变换并对纤维实施相位规范变换，得到作用于 $\ell^2(\Z)$ 的自伴算子
+
+\begin{equation}
+\label{eq:model}
+(H_k\psi)_z=V_z\psi_z-J_k(\psi_{z+1}+\psi_{z-1}),\qquad J_k=2|\cos(k/2)|,\quad -\pi\leq k\leq\pi.
+\end{equation}
+
+式~\eqref{eq:model} 对应文献~\cite{mallick} 式 (12)、(19) 的实规范形式。二维全算子为各纤维关于归一测度 $dk/(2\pi)$ 的直积分。将同一算子记为 $H(J,\lambda)$，其中 $J=J_k$；讨论参数导数时也允许 $J$ 为独立正实参数。酉对合 $U\psi_z=(-1)^z\psi_{-z}$ 与 $H$ 反对易。对于 $[-M,M]$ 上的开边界有限链，$L=2M+1$，当 $J>0$ 时由 $y_{M+1}=0$、$y_M=1$ 向内递推并作 $y_{-n}=(-1)^n y_n$ 延拓，即得到一个简单零模。非零次对角元保证本征态由端点值唯一确定至整体倍数。
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.99\linewidth]{../figures/01_model.pdf}
+\caption{(a) 方格晶格及势场 $V_z/\lambda$（$\xi=5$）；$z$ 为场方向坐标，$\eta$ 参数化等势层的平移。(b) 精确点谱边界 $\lambda/\lambda_*=|\cos(k/2)|$，其中 $\lambda_*=8/\pi$。除 $J=0$ 的退化情形外，边界本身不含平方可和零模。图中区域由解析判据给出，不是数值拟合的相界。}\label{fig:model}\end{figure}
+
+当 $J>0$ 时，定义无量纲耦合 $g=\lambda/J$、无量纲能量 $e=E/J$ 及固定势宽参数 $c_0=4\xi/\pi$。零能正半轴方程为
+
+\begin{equation}
+\label{eq:recurrence}
+y_{n+1}+y_{n-1}=b(n)y_n,\qquad b(n)=g\arctan(n/\xi)=q-\frac{c}{n}+O(n^{-3}),\quad q=\frac{\pi g}{2},\quad c=g\xi.
+\end{equation}
+
+\textbf{零模判据。} 对于 $\lambda>0,J>0$，无限纤维的零能为简单点谱本征值，当且仅当
+
+\begin{equation}
+\label{eq:threshold}
+\lambda>\lambda_c(J):=\frac{4J}{\pi}.
+\end{equation}
+
+事实上，差分方程的渐近基~\cite[第2.9节]{dlmf} 分为三种情形。若 $q>2$，令 $\cosh\kappa=q/2$，其衰减支为
+
+\begin{equation}
+\label{eq:tail}
+y_n=C e^{-\kappa n} n^{c/(2\sinh\kappa)}[1+O(n^{-1})].
+\end{equation}
+
+它平方可和，并可通过交替反射延拓到整个整数轴；另一支增长。当 $0<q<2$ 时，两独立解渐近为 $\exp[\pm i(n\theta+(c/2\sin\theta)\log n)](1+O(n^{-1}))$，其中 $\cos\theta=q/2$。对几何序列分部求和，前 $N$ 点交叉项为 $O(1+\log N)$，故非零线性组合不可能平方可和。在 $q=2$ 时，重根渐近基为 $n^{1/4}\exp(\pm2i\sqrt{cn})(1+O(n^{-1/2}))$。由于 $\sum_{n\leq N}e^{4i\sqrt{cn}}=O(\sqrt N)$，任意非零解的 $n^{-1/2}|y_n|^2$ 平均趋于正数，因此临界零模也不是平方可和态。$J=0$ 且 $\lambda>0$ 时，对角纤维有简单中心格点态 $\delta_0$。上述论证针对无限链，并非有限维能谱对称性的直接推论。
+
+两半轴势与各自渐近常数之差为紧的对角扰动；切断中心耦合只引入有限秩扰动。因此本质谱为
+
+\begin{equation}
+\label{eq:essential}
+\sigma_{\rm ess}(H)=\bigcup_{\pm}[\pm\lambda\pi/2-2J,\ \pm\lambda\pi/2+2J].
+\end{equation}
+
+局域侧令 $\e=\lambda/\lambda_c-1>0$。当 $\e\downarrow0$，有 $\kappa\sim\sqrt{2\e}$。但由 $b(T)=2$ 定义的真实转折距离和 Airy 尺度分别为
+
+\begin{equation}
+\label{eq:scales}
+T=\xi\tan(2/g)\sim\frac{c_0}{2\e},\qquad \ell=b^{\prime}(T)^{-1/3}=\left(\frac{T^2+\xi^2}{c}\right)^{1/3}\sim c_0^{-1/3}T^{2/3}.
+\end{equation}
+
+因此远端指数尾长 $\kappa^{-1}$ 为 $T^{1/2}$ 量级，而非 $T$。这一区别说明仅用最终指数尾不能预测参与率或波函数宽度。图~\ref{fig:profiles} 展示有限链在转变两侧的波函数及局域侧的空间标度。
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.99\linewidth]{../figures/02_profiles.pdf}
+\caption{(a) $J=2,\xi=5,L=2401$ 下三个耦合处的有限链零模概率，由三对角矩阵对角化得到。有限链临界零态不等于无限链本征态。(b) $T=1600,M=4T$ 时 $u=|z|/T$ 的概率直方图，与解析弱极限密度 $2\sqrt{u/(1-u)}/\pi$ 对比。有限链数据近似局域侧无限纤维，均非实验数据。}\label{fig:profiles}\end{figure}
+
+\section{参与率与有限尺寸交叉标度}\label{sec:ipr}
+
+\subsection{振荡区与 Airy 匹配估计}
+
+对单位归一零模定义 $P_p=\sum_z|\psi_z|^{2p}$，$p>0$，其中 $P_2=\IPR$。对未归一的实半轴解定义 $S_{2p}=\tfrac12|y_0|^{2p}+\sum_{n>0}|y_n|^{2p}$，有限链的求和上端为 $M$。于是 $P_p=2^{1-p}S_{2p}/S_2^p$。在允许区取 $\theta=\arccos[b(n)/2]$ 与 $A=(\sin\theta)^{-1/2}$。相位采用梯形增量 $(\theta_n+\theta_{n+1})/2$ 的离散 WKB 解，其递推残差为 $O(A(n)[n^{-2}+(T-n)^{-2}])$。在相邻两点组成的基下，传递误差满足
+
+\begin{equation}
+\label{eq:wkb}
+\sum_{n=N}^{T-R\ell}\frac{n^{-2}+(T-n)^{-2}}{\sin\theta_n}=O(N^{-1/2}+R^{-3/2}).
+\end{equation}
+
+该估计中的一阶抵消来自振幅关系 $2\sin\theta\,A'/A+\theta'\cos\theta=0$，而两列状态矩阵的行列式有统一非零下界。转折点附近令 $x=(n-T)/\ell$，中心差分在领先阶给出 Airy 方程；无限链由禁止区衰减条件选取 $\Ai(x)$。若开边界墙位于固定 Airy 坐标 $\tau$，对应的实组合为
+
+\begin{equation}
+\label{eq:airy}
+\Phi_\tau(x)=\frac{\Bi(\tau)\Ai(x)-\Ai(\tau)\Bi(x)}{\sqrt{\Ai(\tau)^2+\Bi(\tau)^2}}.
+\end{equation}
+
+匹配采用波函数值与相邻差分的两点坐标，而非逐点相对误差，避免节点附近的奇异估计。禁止区中利用正性与指数上解的比较控制可和尾。式~\eqref{eq:wkb} 中取增长的重叠区 $R=(\log T)^2$ 及 $N\asymp T^{1/4}$，可使包络相对误差为 $o(1/\log T)$。这一精度不仅用于四次矩领先对数项，而且用于其常数项。差分方程转折点的一般理论见文献~\cite{wang}。
+
+\subsection{无限链 IPR 与空间宽度}
+
+将振荡包络归一为单位 WKB 幅度。在重叠区有 $\sin^2\theta\sim c_0(T-n)/(Tn)$，对 $\sin^2$ 作相位平均给出 $S_2\sim\pi T^{3/2}/(4\sqrt{c_0})$。四次矩在 $T-R\ell$ 切分。以 $T^2/c_0$ 为单位，体区平均 $3/8$ 给出 $(3/8)[\log(T/(R\ell))-1]$，转折区贡献 $\pi^2\int_{-R}^{\infty}\Ai^4\dd x$。两部分 $\log R$ 恰消去。纯 Airy 有限部为已知结果~\cite[式(5.75)]{luck}：
+
+\begin{equation}
+\label{eq:airyc}
+C_{\Ai}=\lim_{R\to\infty}\left[\int_{-R}^{\infty}\Ai(x)^4\dd x-\frac{3}{8\pi^2}\log R\right]=\frac{\gamma+3\log2}{4\pi^2}.
+\end{equation}
+
+其中 $\gamma$ 为 Euler 常数。将二次矩和四次矩代入 $P_2=S_4/(2S_2^2)$，得到反正切模型归一态的截距
+
+\begin{equation}
+\label{eq:intercept}
+\boxed{\pi^2(T+\tfrac12)\IPR_\infty-\log(c_0T)=2\gamma+6\log2-3+o(1).}
+\end{equation}
+
+从而 $\IPR_\infty\sim\log T/(\pi^2T)\sim 2\e\log(1/\e)/(\pi^2c_0)$。式~\eqref{eq:intercept} 利用已有纯 Airy 常数，并不将其作为新的特殊函数恒等式。对同一个二次矩插入有界连续测试函数可得到空间分布：$|z|/T$ 弱收敛到 $(0,1)$ 上的密度 $\rho(u)=2\sqrt{u/(1-u)}/\pi$。其一、二阶矩分别为 $3/4$ 和 $5/8$；端点和禁止尾估计同时控制位置矩。因此均方根宽度、参与长度和最终指数尾长分别为 $\sqrt{5/8}\,T$、$\pi^2T/\log T$ 与 $O(T^{1/2})$ 量级。
+
+\subsection{三个有限尺寸区域}
+
+对奇数有限链，此处允许有符号临界距离 $\e=\lambda/\lambda_c-1$，令 $\alpha=\e L/c_0$。固定 $\alpha<1$ 时，振荡区延伸至样本边界。定义
+
+\begin{equation}
+\label{eq:IQ}
+I(\alpha)=\int_0^1\sqrt{\frac{v}{1-\alpha v}}\dd v,\qquad Q(\alpha)=\int_0^1\frac{v}{1-\alpha v}\dd v.
+\end{equation}
+
+\begin{equation}
+\label{eq:alpha}
+L\IPR\longrightarrow\frac{3Q(\alpha)}{2I(\alpha)^2}\quad(\alpha<1),\qquad L\IPR\longrightarrow\frac{27}{16}\quad(\alpha=0).
+\end{equation}
+
+固定 $\alpha>1$ 时，$T/M\to1/\alpha$，边界进入禁止区深处。增长支系数趋零，选取纯 Airy 极限，得到
+
+\begin{equation}
+\label{eq:alphaabove}
+L\IPR=\alpha\left[\frac{2}{\pi^2}\log(c_0T)-\frac6{\pi^2}+16C_{\Ai}\right]+o(1).
+\end{equation}
+
+中间区域分辨 Airy 尺度内的墙位置：$\alpha=1+\tau/(c_0M)^{1/3}$，其中 $\tau$ 位于固定紧集。定义有限部
+
+\begin{equation}
+\label{eq:CD}
+\begin{aligned}D(\tau)&=\lim_{R\to\infty}\left[\int_{-R}^{\tau}\Phi_\tau^2\dd x-\frac{\sqrt R}{\pi}\right]=-\frac{1}{\pi^2[\Ai(\tau)^2+\Bi(\tau)^2]},\\ C(\tau)&=\lim_{R\to\infty}\left[\int_{-R}^{\tau}\Phi_\tau^4\dd x-\frac{3}{8\pi^2}\log R\right].\end{aligned}
+\end{equation}
+
+二次有限部由 $(x\Phi^2-\Phi'^2)'=\Phi^2$ 与 Airy Wronskian 得到。墙边领先式为
+
+\begin{equation}
+\label{eq:walllead}
+L\IPR=\frac{2}{\pi^2}\log M+\frac{2}{\pi^2}\log c_0-\frac6{\pi^2}+16C(\tau)+o(1).
+\end{equation}
+
+包括非对数项的完整二阶展开见附录~\ref{app:wall}。有限链标度点 $\alpha=0$ 才对应纤维的真实临界耦合；移动墙窗口 $\alpha\to1$ 是另一种联合极限。图~\ref{fig:ipr} 给出数值对比。
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.99\linewidth]{../figures/03_ipr.pdf}
+\caption{(a) 式~\eqref{eq:alpha} 的固定 $\alpha$ 极限函数（线）与本次计算的有限链结果（符号，$\xi=5,J=2$），叉号为 $27/16$。(b) 截距 $I_T=\pi^2(T+1/2)P_2-\log(c_0T)$ 向 $I_\infty=2\gamma+6\log2-3$ 收敛。数据取自所提供的独立递推日志 \texttt{wall-cancellation-output.txt}（远墙为 18 个 Airy 尺度），是浮点检验而非严格误差界。}\label{fig:ipr}\end{figure}
+
+\section{局域纤维的离散激发谱}\label{sec:levels}
+
+当 $\e>0$ 时，以 $J$ 为单位的中央本质谱隙为 $(-2\e,2\e)$。记第 $j$ 个正离散本征值除以 $J$ 为 $e_j$，$j=1,2,\ldots$，并设 $e_0=0$。取实右衰减解 $u(e)$，全轴拼接条件是 $v(e)$ 与 $v(-e)$ 共线，其中
+
+\begin{equation}
+\label{eq:center}
+v(e)=\bigl(u_0(e),u_1(e)+e u_0(e)/2\bigr)^\top.
+\end{equation}
+
+开边界有限链亦满足相同拼接条件。对式~\eqref{eq:center} 向量的连续提升角 $\phi(e)$，离散 Wronskian 恒等式给出 $\phi'(e)=(\sum_{n\ge1}|u_n|^2+|u_0|^2/2)/\norm{v(e)}^2>0$；有限链的求和截至 $M$。因此匹配根按 $\phi(e)-\phi(-e)=j\pi$ 从零起编号，不遗漏 $u_0=0$ 的根。这是 Jacobi 振荡理论的一种两点形式~\cite{teschl}。
+
+取 $T_e=\xi\tan[(2+e)/g]$。Airy 匹配在同一临界基中给出中心相位 $(\pi/2)\sqrt{c_0T_e}+\pi/4+o(1)$。长允许区的相位积分给出 $(\pi/2)\sqrt{c_0T_e}$，中心处已包含于临界两点基的部分需扣除。两半轴共用临界基，因此共同相位偏移在相位差中消去。在固定中央紧能窗 $|e|/(2\e)\le s_0<1$ 中，$T_e/T$ 与 $T_{-e}/T$ 一致远离零与无穷。统一匹配和单调角条件给出
+
+\begin{equation}
+\label{eq:quant}
+\frac{\sqrt{c_0}}{2}\left[\sqrt{T_{e_j}}-\sqrt{T_{-e_j}}\right]=j+o(1),\qquad \frac{T^{3/2}E_j}{2J\sqrt{c_0}}\longrightarrow j\quad(j\ \text{fixed}).
+\end{equation}
+
+从而近临界时真实正谱隙 $\Delta=E_1$ 满足
+
+\begin{equation}
+\label{eq:gaplead}
+\boxed{\Delta\sim\frac{4\sqrt2 J}{c_0}\e^{3/2}},\qquad \operatorname{dist}(0,\sigma_{\rm ess})=2J\e.
+\end{equation}
+
+两种谱隙之比趋于零。若直接把本质谱边缘当作最低激发，则会得到错误的线性临界律。固定 $0<s<1$，$(0,2\e s]$ 中的正能级数满足
+
+\begin{equation}
+\label{eq:1dcount}
+\frac{\#\{j:0<e_j\le 2\e s\}}{\sqrt T}\longrightarrow\frac{\sqrt{c_0}}2[(1-s)^{-1/2}-(1+s)^{-1/2}].
+\end{equation}
+
+固定耦合下大编号带边极限与式~\eqref{eq:quant} 不同，见附录~\ref{app:local}。有限链能级同样依赖墙位置。固定 $\alpha<1$ 时，$M^{3/2}E_{j,L}/J\to j\pi\sqrt{c_0}/I(\alpha)$；固定 $\alpha>1$ 时极限为 $2j\sqrt{c_0}\alpha^{3/2}$。在墙窗口内，二次矩中的同一函数 $D(\tau)$ 控制能量首个修正。记 $t=M^{-1/6}$、$a=4c_0^{-1/6}D(\tau)$、$b_\tau=\tau c_0^{-1/3}$，则
+
+\begin{equation}
+\label{eq:wallgap}
+r_j:=\frac{M^{3/2}E_{j,L}}{2J\sqrt{c_0}}=\frac{j}{1+at-\tfrac32b_\tau t^2}+O(M^{-3/8})\quad(j\ \text{fixed}).
+\end{equation}
+
+其等价多项式展开为 $r_j=j[1-at+(a^2+3b_\tau/2)t^2]+O(M^{-3/8})$。$b_\tau$ 来自 $T/M=1-b_\tau t^2+O(t^4)$ 的体尺度漂移，而非另一独立 Airy 常数。图~\ref{fig:wall} 比较逐阶墙修正的效果。
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.99\linewidth]{../figures/04_airy_wall.pdf}
+\caption{(a) 式~\eqref{eq:airy} 在三个墙位置的归一化 Dirichlet Airy 函数。(b) $r_1$ 首修正式 $j/(1+at)$（虚线圆点）与式~\eqref{eq:wallgap} 的二阶分母形式（实线方点）的绝对误差。数据来自所提供的留出验证日志 \texttt{wall-second-order-holdout.txt}。展开只在固定紧 $\tau$ 窗口内解释，不可直接令墙位置趋于无穷。}\label{fig:wall}\end{figure}
+
+\section{Coulomb 参照与次阶谱隙}\label{sec:coulomb}
+
+领先谱隙式~\eqref{eq:gaplead} 无法直接比较极近的横向动量：两纤维能量差可能小于渐近余项。本节通过定量比较提取下一阶系数。以下 $E$ 表示物理能量，$d=\lambda\pi/4-J=J\e>0$，$J$ 位于 2 的固定紧邻域。在固定 $K$ 的能窗 $|E|\le Kd^{3/2}$ 中定义
+
+\begin{equation}
+\label{eq:cparam}
+u=2d-E,\quad x=1+\frac{u}{2J}=\cosh\kappa_E,\quad c=\frac{\lambda\xi}{J},\quad \nu=\frac{c}{2\sinh\kappa_E}.
+\end{equation}
+
+\begin{equation}
+\label{eq:ctail}
+\frac{V_n-E}{J}=2x-\frac{c}{n}+r_n,\qquad r_n=\frac{\lambda}{J}\left[\frac{\xi}{n}-\arctan\frac{\xi}{n}\right]=O(n^{-3}).
+\end{equation}
+
+参照递推由在 $n\ge1$ 处令 $r_n=0$ 得到，具有 Coulomb--Pollaczek 结构~\cite[第18.39节]{dlmf}；最终定理仍针对式~\eqref{eq:model} 的实际反正切势。关键是把快速变化的 Coulomb 相位从缓慢变化的可逆矩阵中分离。
+
+\subsection{精确衰减边界线}
+
+令 $r=e^{-\kappa_E}$、$D_z=(1-rz)(1-z/r)$、$L_z=\sum_{n\ge0}y_{n+1}z^n$（此处 $z$ 仅表示生成函数变量）。将参照递推乘 $n$ 后求和，得 $(D_z L_z)'+c L_z=-y_0$。衰减解必须在 $z=r$ 解析。通过 $s=(1-z/r)/(1-rz)$ 积分，非整数 $\nu$ 时中心比值为
+
+\begin{equation}
+\label{eq:clratio}
+\frac{y_1}{y_0}=(r^{-1}-r)\sum_{m\ge1}\frac{m r^{2m}}{m-\nu}=r+c\sum_{m\ge1}\frac{e^{-2\kappa_E m}}{m-\nu}.
+\end{equation}
+
+当 $\nu>0$ 为整数时，非零 $y_0$ 会引入共振项 $s^\nu\log s$；解析的边界线改为 $y_0=0$，由 $L_z\propto(1-z/r)^{\nu-1}(1-rz)^{-\nu-1}$ 实现。消除 $r$ 处的奇性后，下一个可能奇点为 $r^{-1}>1$，从而保证指数衰减。因此比值的极点对应合法投影边界线，而非遗漏本征态。
+
+为提取快速相位，记 $b_C=2\kappa_E\nu=c\kappa_E/\sinh\kappa_E$。将式~\eqref{eq:clratio} 的级数乘以 $e^{2\kappa_E\nu}$ 后求导，并利用 digamma 反射公式~\cite[第5.5和5.9节]{dlmf}，得到
+
+\begin{equation}
+\label{eq:regular}
+\frac{y_1}{y_0}=x+c e^{-b_C}[F_C(\nu,b_C)-\pi\cot(\pi\nu)],
+\end{equation}
+
+\begin{equation}
+\label{eq:fc}
+\begin{aligned}F_C={}&-\log b_C-\gamma-[\psi(\nu)-\log\nu+(2\nu)^{-1}]\\&-\int_0^{b_C}\frac{e^v-1}{v}\dd v-\int_0^{b_C}e^v\left[\frac{1}{2\nu}\coth\frac{v}{2\nu}-\frac1v\right]\dd v.\end{aligned}
+\end{equation}
+
+式~\eqref{eq:fc} 中 $\psi$ 为 digamma 函数。由 Binet 积分，第一个方括号关于 $\nu^{-2}$ 具有所需阶数的光滑性；最后一个被积函数的奇点可去，且有相同光滑依赖。由于 $b_C$ 和 $\nu^{-2}$ 是 $u$ 的光滑函数，中心线可连续写为
+
+\begin{equation}
+\label{eq:slow}
+P(E)\binom{\cos(\pi\nu)}{\sin(\pi\nu)},\qquad P(E)=\begin{pmatrix}0&1\\-\pi c e^{-b_C}&x+c e^{-b_C}F_C\end{pmatrix}.
+\end{equation}
+
+矩阵行列式严格为正。固定 $\xi$ 后，在规定能窗内 $P$、其逆和能量导数一致有界，包括整数极点。
+
+\subsection{内段传递与外段 Wronskian 比较}
+
+令 $T_0=\lambda\xi/(2d)$、$N=\lfloor T_0/4\rfloor$，后者在整个能窗固定。记参照递推和反正切递推从 $(y_0,y_1)$ 到 $(y_n,y_{n+1})$ 的行列式为一的传递矩阵分别为 $F_n$ 和 $A_n$。当 $n\le N$，允许区 WKB 估计给出值行 $O((1+n)^{1/4})$、差分行 $O((1+n)^{-1/4})$；这来自式~\eqref{eq:wkb} 与 $2-(2x-c/n)\asymp n^{-1}$。对 $L_n=F_n^{-1}A_n$，精确变参数递推为
+
+\begin{equation}
+\label{eq:var}
+L_n=(I+R_n)L_{n-1},\qquad R_n=F_n^{-1}\begin{pmatrix}0&0\\0&r_n\end{pmatrix}F_{n-1}.
+\end{equation}
+
+逆矩阵的第二列由 $F_n$ 的值行控制，故 $\norm{R_n}\lesssim|r_n|(1+n)^{1/2}=O((1+n)^{-5/2})$，乘积及其逆一致有界。对参照传递矩阵求导并在自身坐标下读取，得到 $\norm{F_n^{-1}\partial_E F_n}\lesssim\sum_{m\le n}(1+m)^{1/2}=O((1+n)^{3/2})$，因为单步能量导数仅有右下元素 $-1/J$。又因 $r_n$ 与 $E$ 无关，有 $\norm{\partial_E R_n}=O((1+n)^{-1})$，从而
+
+\begin{equation}
+\label{eq:inner}
+\norm{\partial_E L_N}=O(\log(2+N)).
+\end{equation}
+
+在外段，把两条衰减解均在公共坐标 $F_N^{-1}(y_N,y_{N+1})^\top$ 中归一为单位向量。两种实际转折点均为 $T_0[1+O(\sqrt d)]$。由 $2-(V-E)/J\asymp(T-n)/(Tn)$ 控制直到距转折点固定倍 Airy 尺度处的允许区平方和，得到 $O(T_0^{3/2})$。转折层采用 $(y_n/\sqrt\ell,\sqrt\ell(y_{n+1}-y_n))$ 坐标；单步矩阵与恒等矩阵相差 $O(\ell^{-1})$，层内平方和为 $O(\ell^2)=O(T_0^{4/3})$。其后由正指数衰减上解得到禁止尾的同阶上界。混合 Wronskian 逐点相减后望远镜求和，无穷端项为零。公共传递行列式为一，因此切点处两单位方向夹角的正弦满足
+
+\begin{equation}
+\label{eq:outer}
+|\sin\angle|=\left|\sum_{n>N}r_n y_n^{\rm arc}y_n^{\rm C}\right|\leq O(T_0^{-3})\,O(T_0^{3/2})=O(T_0^{-3/2}).
+\end{equation}
+
+式~\eqref{eq:inner} 与~\eqref{eq:outer} 的结合不需要对快速振荡的外段解求能量导数。引入式~\eqref{eq:center} 的中心剪切，记 $M(E)=\left(\begin{smallmatrix}1&0\\E/(2J)&1\end{smallmatrix}\right)L_N(E)^{-1}P(E)$。在唯一冻结的坐标系 $M(0)^{-1}$ 中，两个连续提升角与其 Coulomb 相位之差为 $O(T_0^{-3/2}+|E|\log T_0)$，另至多差一个共同固定的整数倍 $\pi$。一致的小投影角误差保证二倍角差可取连续分支；固定保定向坐标变换满足提升角的 $\pi$ 周期平移性质，从而保留共线根及编号。因此冻结坐标中的精确奇匹配相位为
+
+\begin{equation}
+\label{eq:phase}
+\boxed{\Phi(E)=\pi[\nu(E)-\nu(-E)]+O(d^{3/2}\log(1/d)).}
+\end{equation}
+
+由 Wronskian 恒等式，中心角差严格递增。取充分大的固定 $K$，$Kd^{3/2}$ 处相位超过 $\pi$ 一个固定量，而能窗仍位于本质谱隙内部。因此 $\Phi(E)=\pi$ 的首次正根就是实际谱隙。这些估计对固定 $\xi$ 及所规定的 $J$ 紧邻域一致。
+
+\subsection{谱隙展开与导数控制}
+
+精确 Coulomb 参数为
+
+\begin{equation}
+\label{eq:nuf}
+\pi\nu(E)=\frac{\pi\lambda\xi}{2\sqrt J}(2d-E)^{-1/2}\left[1+\frac{2d-E}{4J}\right]^{-1/2}.
+\end{equation}
+
+在 $E=O(d^{3/2})$ 下对奇部分一致展开，得到
+
+\begin{equation}
+\label{eq:nuexp}
+\pi[\nu(E)-\nu(-E)]=\frac{2E\pi\lambda\xi}{4\sqrt J(2d)^{3/2}}\left[1+\frac{d}{4J}+\frac{5E^2}{32d^2}+O(d^2)\right].
+\end{equation}
+
+利用 $\lambda\xi=c_0(J+d)$ 和式~\eqref{eq:gaplead} 的领先谱隙，将其代入 $\Phi(\Delta)=\pi$ 逐阶求解。特别注意不能遗漏 $\lambda\xi$ 引起的前因子修正 $d/J$。得到
+
+\begin{equation}
+\label{eq:gap4}
+\boxed{\Delta(J,\lambda)^2=\frac{32d^3}{c_0^2J}\left[1-\left(\frac{5}{2J}+\frac{10}{c_0^2J}\right)d+O\!\left(d^{3/2}\log\frac1d\right)\right].}
+\end{equation}
+
+这是谱隙平方的四阶展开，而非能量本身的四阶展开。修正包含离散色散的曲率和奇相位三次项。在 $J=2$ 时，能量的相对修正系数为 $C_{\rm th}=-5/8-5\pi^2/(32\xi^2)$。图~\ref{fig:gap} 用原离散链检验该系数。后续导数论证的依据是式~\eqref{eq:phase} 的解析余项，而非浮点符合程度。
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.99\linewidth]{../figures/05_gap.pdf}
+\caption{(a) 根据归档系数 $C_{\rm num}=(\Delta/[(\pi/\xi)d^{3/2}]-1)/d$ 重建的正谱隙（符号），与领先律（线）对比，$J=2$。(b) 三种留出势宽的次阶能量系数误差。数据取自 \texttt{coulomb-pinning-output.txt}，12 组正根均经浮点 Sturm 计数核对。图中数据本身不能认证无限链余项。}\label{fig:gap}\end{figure}
+
+\section{二维谱性质}\label{sec:2d}
+
+\subsection{平带隔离阈值与横向谱轮廓}
+
+由精确纤维判据，可得每个横向原胞对场方向各层求和后的零能谱投影权重：
+
+\begin{equation}
+\label{eq:weight}
+f_0(\lambda)=\frac{1}{2\pi}\int_{-\pi}^{\pi}\rank P_{\{0\}}(H_k)\dd k=\begin{cases}\frac2\pi\arcsin(\lambda/\lambda_*),&0<\lambda<\lambda_*,\\1,&\lambda\ge\lambda_*,\end{cases}\qquad \lambda_*=\frac8\pi.
+\end{equation}
+
+当 $0<\lambda<\lambda_*$，支撑在秩一纤维集合上的平方可和动量截面经逆变换给出真实二维零本征态。不过由于 $k=0$ 纤维本质谱到达零能，零本征值是嵌入的。等号处失去秩一零态的动量集合为零测度，整体仍无谱隙。高于 $\lambda_*$ 后每个纤维均有简单隔离零态；由算子范数连续性、局部 Riesz 投影及 Brillouin 区紧性得统一正谱隙。$J=0$ 纤维的最近能量为 $\lambda\arctan(1/\xi)$。
+
+记 $\delta=\lambda/\lambda_*-1>0$，$E_*=8\sqrt2\,\delta^{3/2}/c_0$。由于 $H(J,\lambda)/J$ 仅依赖 $\lambda/J$，单变量纤维估计可用于缩放动量窗口。令 $k=\varkappa\sqrt\delta$，固定 $j$，得到极限谱轮廓
+
+\begin{equation}
+\label{eq:profile}
+\frac{E_j(k)}{E_*}\longrightarrow j(1+\varkappa^2/8)^{3/2},\qquad D_\delta:=\Delta_{\rm 2D}\sim E_*.
+\end{equation}
+
+收敛对紧 $\varkappa$ 集一致。在远离 $J=2$ 的区域，借助紧性可在 $\lambda_*$ 邻域得到统一正下界，包括对角端点。在其余区域，领先谱隙正比于 $(\lambda\pi/4-J)^{3/2}/\sqrt J$，随 $J$ 减小而增大。因而所有可能最小点均位于 $k=o(\sqrt\delta)$。仅凭这一渐近定位还不能排除远小于 $\sqrt\delta$ 的非零最小动量。
+
+\subsection{近临界精确最小点与曲率}
+
+将手征对合 $U$ 折叠为 $\pm1$ 子空间，分别采用 $(\delta_n\pm(-1)^n\delta_{-n})/\sqrt2$（$n\ge1$）为基，并在正子空间加入 $\delta_0$。从负空间到正空间的非对角块为
+
+\begin{equation}
+\label{eq:block}
+B(J)f=(-\sqrt2J f_1,\ (V_+-JK_+)f),
+\end{equation}
+
+其中 $K_+$ 为正半轴最近邻邻接算子。简单零模由交替反射属于正子空间，故 $B$ 无核；谱隔离保证其值域闭。最低非零能量平方为 $Y(J)=\Delta^2=\inf_{\norm f=1}\norm{B(J)f}^2$。$B$ 的跃迁部分为全轴邻接算子的压缩，范数至多为 2。对任意试探态 $f$，二次函数 $\norm{B(J)f}^2-4J^2$ 关于 $J$ 凹，逐点下确界保持凹性。因此
+
+\begin{equation}
+\label{eq:concavity}
+Y(J)-4J^2\quad\text{is concave}.
+\end{equation}
+
+该凹函数的前、后割线分别从下、上夹住 $Y'(J)$。在可微点具体有
+
+\begin{equation}
+\label{eq:secants}
+\frac{Y(J+h)-Y(J)}h-4h\leq Y^{\prime}(J)\leq\frac{Y(J)-Y(J-h)}h+4h.
+\end{equation}
+
+式~\eqref{eq:gap4} 的绝对余项为 $O(d^{9/2}\log(1/d))$。固定 $\lambda$，取 $h=d^{9/4}$，此时 $d(J\pm h)=d\mp h$。余项除以步长以及凹性校正均为 $o(d^2)$。仅对显式项作求导，再利用两侧割线界，得到
+
+\begin{equation}
+\label{eq:derivative}
+\partial_JY=-\frac{96}{c_0^2J}d^2+O(d^{9/4}\log(1/d)),\qquad \partial_J\Delta\sim-\frac{6\sqrt2}{c_0\sqrt J}\sqrt d.
+\end{equation}
+
+第一正本征值简单且隔离，解析扰动理论保证其导数存在。该论证并非对不可控的小 $o$ 余项形式求导。充分接近临界时导数严格为负；由式~\eqref{eq:profile}，所有候选最小动量均在此区。由于 $J_k$ 在 $k=0$ 唯一达到最大值，故对每个固定 $\xi>0$ 及充分小的正 $\delta$，二维最低正激发唯一位于零动量。这里证明临界邻域的存在性，尚未给出显式宽度。
+
+在 $k=0$ 处，$J'(0)=0$、$J''(0)=-1/2$，且 $d=2\delta$。第一谱支曲率为
+
+\begin{equation}
+\label{eq:curvature}
+\boxed{K_\delta:=\left.\partial_k^2E_1(k)\right|_{0}\sim\frac{3\sqrt2}{c_0}\sqrt\delta.}
+\end{equation}
+
+足够强耦合时也可由 $J/\lambda=0$ 附近的独立扰动论得到相同最小点。记 $a_n=\arctan(n/\xi)$，则第一正能量除以 $\lambda$ 的二次系数为 $1/a_1-1/(a_2-a_1)<0$，严格负号来自反正切在正轴严格凹。两个已证区域未必相接；所有超临界耦合下的全局钉点仍为开放问题。
+
+\subsection{积分谱与带边态密度}
+
+对于正缩放能量 $x$，仅统计 $xE_*$ 以下的正本征值，对场方向各层求和并按每横向原胞归一：
+
+\begin{equation}
+\label{eq:N}
+N_\delta(x)=\int_{-\pi}^{\pi}\rank P_{(0,xE_*]}(H_k)\frac{dk}{2\pi}.
+\end{equation}
+
+充分小的 $\delta$ 下，该能窗位于所有纤维的本质谱之下。由式~\eqref{eq:profile}，贡献态均满足 $|k|\le C_x\sqrt\delta$，且固定 $x$ 时只需有限个编号。换元 $k=\varkappa\sqrt\delta$，对各谱支的指示函数应用支配收敛；极限色散的临界等值集合测度为零。得到
+
+\begin{equation}
+\label{eq:count}
+\boxed{\frac{N_\delta(x)}{\sqrt\delta}\longrightarrow\frac1\pi\sum_{1\le j<x}\sqrt{8[(x/j)^{2/3}-1]}.}
+\end{equation}
+
+这是累积态数，不是归一概率，也不包含零平带的总二维态密度。在整数 $x=j$ 处新增谱支的极限贡献为零。图~\ref{fig:disp} 给出前三个低能谱支及累积态数的逐个平方根开启。
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.99\linewidth]{../figures/06_transverse.pdf}
+\caption{(a) 式~\eqref{eq:profile} 的极限色散（线）及本次三对角计算（圆点，$\xi=5,T=500,M=4T$）。(b) 式~\eqref{eq:count} 的积分态数极限及日志 \texttt{2d-spectral-scaling-output.txt} 中三个 $T$、两个 $x=1.25,2.5$ 的积分态数数据。对比针对临界缩放窗口，不代表所有动量和耦合。}\label{fig:disp}\end{figure}
+
+为描述真实最低带边，区分物理能量计数 $N_\delta^{\rm phys}(E)=N_\delta(E/E_*)$ 与缩放计数。固定充分小的正 $\delta$，由第一谱支在唯一最小点附近的简单性、隔离性及偶解析性，得 $E_1(k)=D_\delta+K_\delta k^2/2+O_\delta(k^4)$。充分靠近 $D_\delta$ 的能窗中，由紧性排除其他谱支及远动量。令两个根 $\pm k_s$ 满足 $E_1(k_s)=D_\delta+s$，则局部精确计数为 $k_s/\pi$，其导数为 $1/[\pi E_1'(k_s)]$。因此
+
+\begin{equation}
+\label{eq:dos}
+\begin{aligned}N_\delta^{\rm phys}(D_\delta+s)&\sim\frac1\pi\sqrt{\frac{2s}{K_\delta}},\\\rho_\delta(D_\delta+s)&\sim\frac{1}{\pi\sqrt{2K_\delta s}},\qquad s\downarrow0.\end{aligned}
+\end{equation}
+
+反平方根带边奇异性的振幅因此按 $\sqrt{c_0}\,\delta^{-1/4}/[\pi\sqrt{6\sqrt2}]$ 标度。该态密度由解析谱支逆变换获得，并非直接对态数渐近余项求导。在 $\delta\downarrow0$ 与 $u=s/E_*\downarrow0$ 联合极限中，贡献动量满足 $k=o(\sqrt\delta)$。统一的式~\eqref{eq:derivative} 给出此区 $k>0$ 时 $E_1'(k)=K_\delta k[1+o(1)]$。从而
+
+\begin{equation}
+\label{eq:joint}
+\frac{N_\delta^{\rm phys}(D_\delta+uE_*)}{\sqrt\delta}\sim\frac{4}{\pi\sqrt3}\sqrt u,\qquad\frac{E_*\rho_\delta(D_\delta+uE_*)}{\sqrt\delta}\sim\frac{2}{\pi\sqrt3}u^{-1/2}.
+\end{equation}
+
+计数系数与式~\eqref{eq:count} 第一项在 $x\downarrow1$ 时的领先系数相同。联合极限必须以真实边缘 $D_\delta$ 而不是领先能量单位 $E_*$ 为原点，因为二者相对差可能与 $u$ 同阶。
+
+\section{数值证据与验证范围}\label{sec:num}
+
+全部配图数据由所提供的或本次附带的数值程序产生，均非实验数据。本次新图采用有限对称链与选定编号的三对角本征求解器；大 $M$ 和小 $d$ 数据取自原研究日志，原脚本随包保留。归档计算使用向内递推以避免提取极小正谱隙时的大数相减；Coulomb 留出验证采用值与差分变量、两个远墙距离和独立浮点 Sturm 计数。例如最小的 $d=7.8125\times10^{-7}$ 处，三个势宽的修正系数误差约为 $1.9$--$2.3\times10^{-4}$。有限链第一正根的零起始升序编号为 $M+1$，两侧 Sturm 计数分别为 $M+1$ 与 $M+2$。有限链编号验证不等于无限尾链认证。
+
+归档中的独立区间证书采用被截去半轴的 Schur 补和向外舍入的 Sturm 惯性计算。设 $b=V_{M+1}$ 且 $|E|<b-2J$，Schur 补位于 $H_M-E-JP_M$ 与 $H_M-E+JP_{-M}$ 之间，其中 $P_{\pm M}$ 为边界格点投影。正尾链 Green 函数至多为 $1/J$，负尾链相应符号相反。$\Delta$ 关于 $J$ 与 $\lambda$ 的 Lipschitz 界分别为 2 和 $\pi/2$，可用于覆盖连续的参数区间。所提供证书报告了 $\xi=5$ 时如下两个很窄的闭耦合区间；这些独立检验早于解析临界邻域定理。
+
+\begin{table}[htbp]\centering\caption{归档计算机辅助钉点证书。末列为所列 $\lambda$ 区间内一致的末段 $J$ 区间的 $Y'$ 上界。}\label{tab:cert}\begin{tabular}{@{}lrrr@{}}\toprule
+$\lambda$ 中心 & 半径 & 覆盖区间数 & 导数上界 \\\midrule
+$103/40$ & $10^{-8}$ & 303 & $-4.6324\times10^{-4}$\\
+$51/20$ & $10^{-10}$ & 1000 & $-7.0980\times10^{-6}$\\\bottomrule\end{tabular}\end{table}
+
+解析推导与内部科学结项审计保存在配套研究档案中。表~\ref{tab:cert} 的区间证书与普通浮点数据分开报告。附带的 Lean 工程仅为物理模型、有界纤维算子、规范变换和递推恒等式等基础模块的阶段性形式化，尚未认证渐近和钉点定理。本文及原证明记录尚未经过外部同行审查；本发布不作绝对优先权声明。
+
+\section{结论}\label{sec:conclusion}
+
+最近邻反正切模型具有精确的动量相关零模阈值。无限方格晶格在 $\lambda_*=8/\pi$ 以上形成真实的隔离零平带。局域侧波函数具有尺度 $T$ 的宽振荡区、尺度 $T^{2/3}$ 的 Airy 转折层和尺度 $T^{1/2}$ 的最终指数尾。含对数的 IPR、有限尺寸交叉及低能谱隙体现这些不同尺度。Coulomb 参照与 $\Delta^2-4J^2$ 的凹性解决近邻动量的谱比较：充分近临界时最低谱隙唯一位于零动量，曲率正比于 $\sqrt\delta$。由此结合固定编号谱阶梯，得到积分态数和最低带边态密度。上述结果为文献~\cite{mallick} 中指定的有界反正切势转变提供解析描述；不声称已完成所有耦合下的最小动量分类，也不声称建立任意有界势的普适理论。
+
+\FloatBarrier\appendix
+
+\section{有限墙二阶修正}\label{app:wall}
+
+二阶能级式~\eqref{eq:wallgap} 与对应 IPR 修正可通过同一两点归一化推出。移动墙窗口中，在匹配完成之前保留精确 $T$。记 $\mu_0=c_0^{-1/3}M^{-1/3}$、$\mu=\ell/T$，曲率修正坐标 $\zeta$ 由 $v(x)=\zeta(\zeta')^2$ 定义，其中 $v(x)=\ell^2[b(T+\ell x)-2]$。在所需阶数下，局部展开为 $\zeta=x-\mu x^2/5+O(\mu^2|x|^3)$。墙 $M+1$ 的 $\zeta$ 坐标为 $\sigma=\tau-(8/15)\tau^2\mu_0+O(\mu_0^2)$。取 $R=M^{1/4}$、$N\asymp M^{3/4}$ 的传递匹配给出包络误差 $O(M^{-3/8})$；两点误差包括 $R^{-3/2}+N^{-1/2}$、曲率残差 $\mu^2\sqrt R$ 与采样残差 $\ell^{-2}R^{5/2}$。固定低编号 $j$ 时，能量相关切点 Wronskian 将角导数直接写成右侧二次质量除以两点范数平方。归一化角导数由体质量 $\pi T_e^{3/2}/(4\sqrt c)$ 及墙修正 $\pi\ell_e^2D(\sigma_e)$ 控制。对称能窗积分消去能量的一阶奇项，剩余墙移动项低于 $M^{-1/3}$ 阶。展开体因子 $(T/M)^{3/2}$ 即得式~\eqref{eq:wallgap} 的分母。
+
+对于四次矩定义加权有限部
+
+\begin{equation}
+\label{eq:weighted}
+\mathcal K(\tau)=\lim_{R\to\infty}\left[\int_{-R}^{\tau}x\Phi_\tau(x)^4\dd x+\frac{3}{8\pi^2}(R-1)\right].
+\end{equation}
+
+扣除约定以 $x=-1$ 为切点。对任意 Airy 解 $y''=xy$，精确恒等式
+
+\begin{equation}
+\label{eq:ident}
+\left[\frac38(xy^2-y'^2)^2+\frac14y^3y'\right]'=xy^4
+\end{equation}
+
+直接给出 $\mathcal K(\tau)=\frac38[D(\tau)^2-\pi^{-2}]$。坐标变换产生权重 $(\zeta')^{-3}=1+(6/5)\mu\zeta+O(\mu^2(1+|\zeta|^2))$。在同一曲率坐标中扣除体平均项，使其积分与外区 $Q^{-1}$ 积分的延拓完全一致，其中 $Q=2-b$。四次矩振荡有限部的负尾原函数为 $O(|x|^{-3/2})$，即使再乘 $x$ 也可分部积分控制。保留墙移动、曲率权和体截点项，得以下完整表达式。记 $A=2/\pi^2$、$B=A\log c_0-6/\pi^2+16C(\tau)$，并沿用式~\eqref{eq:wallgap} 的 $a,b_\tau,t$。
+
+\begin{equation}
+\label{eq:wall2}
+\begin{aligned}L\IPR={}&(A\log M+B)[1-2at+(3a^2+b_\tau)t^2]\\&+c_0^{-1/3}t^2\mathcal F(\tau)+O(M^{-3/8}\log M),\\\mathcal F(\tau)={}&\frac{16}{\pi^2}\left[-\frac{\tau}{8}+\frac65\left(\frac38+\pi^2\mathcal K(\tau)\right)-\frac8{15}\pi^2\tau^2 C^{\prime}(\tau)\right].\end{aligned}
+\end{equation}
+
+绝对余项在紧 $\tau$ 区间为 $o(M^{-1/3})$。因此 $M^{-1/3}$ 的非对数完整系数为 $(3a^2+b_\tau)B+c_0^{-1/3}\mathcal F$，并非仅 $\mathcal F$。为陈述辅助变号结论，定义 $p_A=1/[\pi(\Ai(\tau)^2+\Bi(\tau)^2)]$ 及
+
+\begin{equation}
+\label{eq:zeros}
+\mathcal G(\tau)=\frac9{20}p_A^2-\frac8{15}\pi^2\tau^2 C^{\prime}(\tau),\qquad\mathcal F(\tau)=\frac{16}{\pi^2}[\mathcal G(\tau)-\tau/8].
+\end{equation}
+
+当 $\tau\ge0$ 时，配套档案利用 Airy 乘积 Mellin 方法~\cite{abram} 的有限部计算给出 $C'/p_A>0$ 且非减，而 $p_A$ 严格递减。因此 $\mathcal G/p_A$ 和 $\pi^2\mathcal F/(16p_A)$ 从正值严格递减至负值，各有唯一简单零点。归档区间计算分别定位于 $(0.6003603406,0.6003603410)$ 与 $(0.4295094126,0.4295094130)$。第二个零点对应扣除已知归一化及体尺度因子后的约化系数，不是完整 IPR 系数的零点。详细有限部轮廓积分、区间脚本及日志见配套档案；第二零点附近的有限链提取收敛缓慢，尚不能独立定位该零点。
+
+\section{高阶参与矩与局部谱权重}\label{app:local}
+
+同一体区与转折层分解还可处理广义参与矩。紧墙窗口取 $T_b=M$，固定 $\alpha>1$ 的有限链和局域侧无限纤维取 $T_b=T$。第一种情形取 $F_b=\Phi_\tau$、积分上限 $b_*=\tau$；其余取 $F_b=\Ai$、$b_*=+\infty$。固定 $p>0$，令 $m_p=\pi^{-1}\int_0^\pi\sin^{2p}\theta\dd\theta$，$\mathrm B$ 为 beta 函数。则
+
+\begin{equation}
+\label{eq:moments}
+P_p\sim\begin{cases}\dfrac{2^{p+1}m_p}{\pi^p}\mathrm B(1+p/2,1-p/2)T_b^{1-p},&0<p<2,\\[4pt]\dfrac{\log T_b}{\pi^2 T_b},&p=2,\\[4pt]2^{p+1}c_0^{(p-2)/6} T_b^{2/3-5p/6}\displaystyle\int_{-\infty}^{b_*}|F_b(x)|^{2p}\dd x,&p>2.\end{cases}
+\end{equation}
+
+当 $p<2$ 时，体积分在转折端可积；当 $p>2$ 时，Airy 积分收敛且占主导，Airy 单位下外区尾由 $O(R^{1-p/2})$ 控制。$p=2$ 恰为可积性边界。在墙窗口进一步取 $p_M=2+s/\log L$ 且 $s$ 位于紧集，有交叉律 $L^{p_M-1}P_{p_M}/\log L\to (12/\pi^2)(e^{s/6}-1)/s$，$s=0$ 取连续值 $2/\pi^2$。该式来自体区奇因子 $(1-n/M)^{-p_M/2}$ 积分至 Airy 尺度 $\ell/M\asymp M^{-1/3}$。极限顺序不可混用。
+
+对于局部权重，记 $w_z$ 为式~\eqref{eq:recurrence} 的临界复基解，其正轴归一化为 $w_n\sim c_0^{-1/4}n^{1/4}e^{2i\sqrt{c_0n}}$，并按交替反射延拓。固定格点与固定谱编号时，归一态满足
+
+\begin{equation}
+\label{eq:local}
+\begin{aligned}T^{3/2}|\psi_z^{(j)}|^2={}&\frac{2\sqrt{c_0}}\pi|w_z|^2\sin^2\left(\frac\pi2\sqrt{c_0T}+\frac\pi4+\frac{j\pi}2-\arg w_z\right)+o(1).\end{aligned}
+\end{equation}
+
+$w$ 与 $\bar w$ 的 Wronskian 排除 $w_z=0$。单条谱线局部权重持续振荡，但相邻编号相位互补，缩放权重和趋于 $2\sqrt{c_0}|w_z|^2/\pi$。在 $s=e/(2\e)$ 的任意中央紧窗口 $I\subset(-1,1)$ 内，对有界 Lipschitz 测试函数 $f$，有定量弱极限
+
+\begin{equation}
+\label{eq:localweak}
+\frac1{2\e}\sum_{s_j\in I}f(s_j)|\psi_z^{(j)}|^2=\frac{|w_z|^2}{2\pi}\int_I f(s)\dd s+O(T^{-\beta})(\norm{f}_\infty+\operatorname{Lip}f)
+\end{equation}
+
+其中某个 $\beta>0$ 由固定能窗估计确定，常数可依赖固定有限格点集及能窗。证明分别在两半轴各自转折点匹配归一化质量，将离散能级以统一小误差替换为规则相位根，再对振荡项分部求和。规则根的二倍相位增量一致远离 $0$ 和 $2\pi$，由此得到真实的局部谱权重极限，而非所有格点求和的秩计数。
+
+横向积分后定义 $W_{z,\delta}(x)=\int\langle z|P_{(0,xE_*]}(H_k)|z\rangle\dd k/(2\pi)$，且对 $1\le j<x$ 记 $K_j(x)=\sqrt{8[(x/j)^{2/3}-1]}$，则
+
+\begin{equation}
+\label{eq:local2d}
+\frac{W_{z,\delta}(x)}{\delta^2}\longrightarrow\frac{2\sqrt2|w_z|^2}{\pi^2c_0}\sum_{1\le j<x}\int_0^{K_j(x)}(1+\varkappa^2/8)^{3/2}\dd\varkappa.
+\end{equation}
+
+推导式~\eqref{eq:local2d} 时，式~\eqref{eq:local} 的振荡权重在 $\varkappa$ 积分后平均。相位在零动量有驻点；先去掉任意小的固定邻域，对其外部分部积分，最后令去掉的邻域趋零，即得平均 $1/2$。这解释局部权重的 $\delta^2$ 指数不同于整体计数的 $\sqrt\delta$ 指数。
+
+另一个极限是固定 $g>4/\pi$。令 $e_*=g\pi/2-2>0$ 为无量纲正本质谱边缘。Coulomb 尾产生无穷多个简单正能级 $e_j\uparrow e_*$。转折匹配中 $T_e\sim c/(e_*-e)$，右提升相位按 $(\pi/2)\sqrt{cT_e}+\pi/4$ 增长，而另一侧边界角保持有限。于是存在有限匹配偏移 $\delta_g$，使得
+
+\begin{equation}
+\label{eq:rydberg}
+\frac{c}{2\sqrt{e_*-e_j}}=j+\delta_g+o(1),\qquad e_*-e_j=\frac{c^2}{4(j+\delta_g+o(1))^2},\quad j\to\infty.
+\end{equation}
+
+在 $e=e_*$ 处重根渐近解再次呈 $n^{1/4}$ 包络，排除平方可和带边态。固定耦合的这一积聚律不可与式~\eqref{eq:quant} 的近临界固定编号谱隙混淆。
+
+\FloatBarrier
+
+\section*{数据与证明可用性} 配套仓库保存未改动的解析研究记录、原始数值脚本与日志、六幅矢量图及 CSV 数据，并附阶段性 Lean 源码。\texttt{docs/RESULTS.md} 将本文结论映射到详细记录并标注验证状态。本次绘图脚本为 \texttt{numerics/make\_figures.py}。该发布为研究归档；在主张优先权或同行评审发表之前仍需外部证明审读和更完整的文献优先权核查。
+
+\section*{AI 辅助声明} 本研究工作由 OpenAI Codex 辅助完成。
+
+\begin{thebibliography}{99}\small
+\bibitem{mallick} A. Mallick and A. Andreanov, Flat bands in tight-binding lattices with anisotropic potentials, \emph{Phys. Rev. B} \textbf{111}, 014201 (2025), \href{https://doi.org/10.1103/PhysRevB.111.014201}{doi:10.1103/PhysRevB.111.014201}; \href{https://arxiv.org/abs/2409.11336}{arXiv:2409.11336}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, F. W. J. Olver \emph{et al.}, eds., Secs. 2.9 (difference equations), 5.5 and 5.9 (gamma and digamma identities), 9.2, 9.7 and 9.11 (Airy functions), and 18.39 (Coulomb--Pollaczek polynomials), \url{https://dlmf.nist.gov/}.
+\bibitem{wang} Z. Wang and R. Wong, Asymptotic expansions for second-order linear difference equations with a turning point, \emph{Numer. Math.} \textbf{94}, 147--194 (2003), \href{https://doi.org/10.1007/s00211-002-0416-y}{doi:10.1007/s00211-002-0416-y}.
+\bibitem{luck} J. M. Luck, Equilibration properties of small quantum systems: Further examples, \emph{J. Phys. A: Math. Theor.} \textbf{50}, 355301 (2017), especially Eqs. (5.70)--(5.76), \href{https://doi.org/10.1088/1751-8121/aa7f94}{doi:10.1088/1751-8121/aa7f94}; \href{https://arxiv.org/abs/1702.05909}{arXiv:1702.05909}.
+\bibitem{abram} E. Abramochkin and E. Razueva, Mellin transform of quartic products of shifted Airy functions, \emph{Integral Transforms Spec. Funct.} \textbf{27}, 454--467 (2016), \href{https://doi.org/10.1080/10652469.2016.1153638}{doi:10.1080/10652469.2016.1153638}.
+\bibitem{teschl} G. Teschl, Oscillation theory and renormalized oscillation theory for Jacobi operators, \emph{J. Differential Equations} \textbf{129}, 532--558 (1996), \href{https://doi.org/10.1006/jdeq.1996.0126}{doi:10.1006/jdeq.1996.0126}.
+\end{thebibliography}
+\end{document}

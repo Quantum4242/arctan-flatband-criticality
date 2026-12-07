@@ -1,0 +1,16 @@
+Coulomb u=0.019 c=3.1 projective error=9.44e-16
+Coulomb u=0.0031 c=1.3 projective error=3e-15
+Coulomb u=0.00032 c=2.5 projective error=4.97e-14
+Coulomb u=0.0012 c=4.8 projective error=2.05e-15
+xi=1.6 d=4.0e-04 M=10966 coefficient=-1.231015870 theory=-1.227392847 error=-0.003623 wall_change=4.16e-12 sturm=(10967, 10968)
+xi=1.6 d=5.0e-05 M=63748 coefficient=-1.228869356 theory=-1.227392847 error=-0.001477 wall_change=2.89e-11 sturm=(63749, 63750)
+xi=1.6 d=6.3e-06 M=417044 coefficient=-1.227929692 theory=-1.227392847 error=-0.0005368 wall_change=1.95e-10 sturm=(417045, 417046)
+xi=1.6 d=7.8e-07 M=2969976 coefficient=-1.227585585 theory=-1.227392847 error=-0.0001927 wall_change=1.96e-07 sturm=(2969977, 2969978)
+xi=3.7 d=4.0e-04 M=19407 coefficient=-0.742426536 theory=-0.737646142 error=-0.00478 wall_change=3.05e-12 sturm=(19408, 19409)
+xi=3.7 d=5.0e-05 M=124382 coefficient=-0.739396455 theory=-0.737646142 error=-0.00175 wall_change=4.66e-11 sturm=(124383, 124384)
+xi=3.7 d=6.3e-06 M=873664 coefficient=-0.738272377 theory=-0.737646142 error=-0.0006262 wall_change=1.07e-10 sturm=(873665, 873666)
+xi=3.7 d=7.8e-07 M=6507942 coefficient=-0.737868206 theory=-0.737646142 error=-0.0002221 wall_change=4.6e-07 sturm=(6507943, 6507944)
+xi=6.2 d=4.0e-04 M=28739 coefficient=-0.670049964 theory=-0.665117734 error=-0.004932 wall_change=8.33e-13 sturm=(28740, 28741)
+xi=6.2 d=5.0e-05 M=193585 coefficient=-0.666906743 theory=-0.665117734 error=-0.001789 wall_change=5.11e-11 sturm=(193586, 193587)
+xi=6.2 d=6.3e-06 M=1405188 coefficient=-0.665755800 theory=-0.665117734 error=-0.0006381 wall_change=2.66e-10 sturm=(1405189, 1405190)
+xi=6.2 d=7.8e-07 M=10671314 coefficient=-0.665344169 theory=-0.665117734 error=-0.0002264 wall_change=1.85e-09 sturm=(10671315, 10671316)

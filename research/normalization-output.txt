@@ -1,0 +1,15 @@
+tau=-2 predicted D=-0.457003733
+M=  1000000 inferred D=-0.417642346 residual=+0.039361 centered D=-0.456953261
+M= 10000000 inferred D=-0.430672489 residual=+0.026331 centered D=-0.456968570
+M=100000000 inferred D=-0.439296628 residual=+0.017707 centered D=-0.456981321
+M=200000000 inferred D=-0.441266640 residual=+0.015737 centered D=-0.456973368
+tau=0 predicted D=-0.200962451
+M=  1000000 inferred D=-0.201010084 residual=-4.7633e-05 centered D=-0.201020033
+M= 10000000 inferred D=-0.200972341 residual=-9.8893e-06 centered D=-0.200973791
+M=100000000 inferred D=-0.200956578 residual=+5.8733e-06 centered D=-0.200956790
+M=200000000 inferred D=-0.200920720 residual=+4.1731e-05 centered D=-0.200920839
+tau=2 predicted D=-0.009313764
+M=  1000000 inferred D=-0.085987866 residual=-0.076674 centered D=-0.009576034
+M= 10000000 inferred D=-0.061678161 residual=-0.052364 centered D=-0.009437005
+M=100000000 inferred D=-0.045005789 residual=-0.035692 centered D=-0.009357160
+M=200000000 inferred D=-0.040998269 residual=-0.031685 centered D=-0.009229587

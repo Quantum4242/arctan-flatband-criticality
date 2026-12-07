@@ -1,0 +1,12 @@
+g=1.4 edge=0.199114858 reference_mod1=0.14543781 reference_delta=-0.000117
+j=  60 M=    5486 level=0.196232490955 phase_offset=+5.1918701 wrapped_error=+0.0464323 cutoff_delta=nan
+j= 160 M=   27772 level=0.198665764855 phase_offset=+5.1581718 wrapped_error=+0.0127340 cutoff_delta=nan
+j= 400 M=  151200 level=0.199040228954 phase_offset=+5.1496948 wrapped_error=+0.0042570 cutoff_delta=1.67e-16
+j= 800 M=  576343 level=0.199095960841 phase_offset=+5.1473732 wrapped_error=+0.0019354 cutoff_delta=nan
+j=1600 M= 2249486 level=0.199110102991 phase_offset=+5.1463125 wrapped_error=+0.0008747 cutoff_delta=8.88e-16
+g=1.8 edge=0.827433388 reference_mod1=0.49010542 reference_delta=-0.000174
+j=  60 M=    4267 level=0.822255886830 phase_offset=+2.5392115 wrapped_error=+0.0491061 cutoff_delta=nan
+j= 160 M=   21600 level=0.826666588627 phase_offset=+2.5068133 wrapped_error=+0.0167079 cutoff_delta=nan
+j= 400 M=  117600 level=0.827308390838 phase_offset=+2.4964329 wrapped_error=+0.0063275 cutoff_delta=0
+j= 800 M=  448267 level=0.827401943899 phase_offset=+2.4931388 wrapped_error=+0.0030334 cutoff_delta=nan
+j=1600 M= 1749600 level=0.827425502653 phase_offset=+2.4915240 wrapped_error=+0.0014186 cutoff_delta=7.77e-16

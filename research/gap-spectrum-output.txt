@@ -1,0 +1,4 @@
+T=  500 levels=16 first_three=[1.0004149  1.99619911 2.98284491] max_phase_error=0.07749706 sturm_bracket=(2001,2002)
+T= 2000 levels=33 first_three=[1.00015408 1.99913499 2.99577754] max_phase_error=0.03887211 sturm_bracket=(8001,8002)
+T= 8000 levels=67 first_three=[1.00004455 1.99979488 2.99895727] max_phase_error=0.01942043 sturm_bracket=(32001,32002)
+T=32000 levels=134 first_three=[1.00001187 1.99995013 2.9997412 ] max_phase_error=0.009633999 sturm_bracket=(128001,128002)

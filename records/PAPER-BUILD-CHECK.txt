@@ -1,0 +1,3 @@
+English and Chinese manuscripts recompiled twice after AI disclosure update (2026-12-07).
+Both PDFs: 14 pages.
+Undefined references / overfull boxes: none in final build logs.

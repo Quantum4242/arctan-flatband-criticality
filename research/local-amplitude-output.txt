@@ -1,0 +1,10 @@
+w0=0.131401089-0.990278312j
+T=     6270.63 phase=0.15 local=1.38488149 predicted=1.42534937 error=-0.040468
+T=     6308.34 phase=0.45 local=0.09853672 predicted=0.13019248 error=-0.031656
+T=     6346.17 phase=0.75 local=0.65243870 predicted=0.59245090 error=+0.059988
+T=   100480.71 phase=0.15 local=1.41469751 predicted=1.42534937 error=-0.010652
+T=   100631.52 phase=0.45 local=0.12118484 predicted=0.13019248 error=-0.009008
+T=   100782.45 phase=0.75 local=0.60866745 predicted=0.59245090 error=+0.016217
+T=   628192.87 phase=0.15 local=1.42070431 predicted=1.42534937 error=-0.004645
+T=   628569.88 phase=0.45 local=0.12620031 predicted=0.13019248 error=-0.003992
+T=   628947.01 phase=0.75 local=0.59956323 predicted=0.59245090 error=+0.007112

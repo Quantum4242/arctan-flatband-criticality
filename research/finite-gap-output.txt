@@ -1,0 +1,12 @@
+tau=-2 M=  25000 scaled=1.25450132 corrected=1.33035134 matched_error=-5.78e-05 D=-0.457004 inferred_D=-0.373361 centered_D=-0.480450 drift=+1.328918/+1.618681
+tau=-2 M= 100000 scaled=1.20097485 corrected=1.24547087 matched_error=-1.33e-05 D=-0.457004 inferred_D=-0.388026 centered_D=-0.471397 drift=+1.380767/+1.618681
+tau=-2 M= 400000 scaled=1.15887916 corrected=1.18543960 matched_error=-3.15e-06 D=-0.457004 inferred_D=-0.400521 centered_D=-0.465926 drift=+1.424528/+1.618681
+tau=-2 M=1600000 scaled=1.12570518 corrected=1.14176031 matched_error=-8.93e-07 D=-0.457004 inferred_D=-0.411025 centered_D=-0.462569 drift=+1.461014/+1.618681
+tau=+0 M=  25000 scaled=1.12299937 corrected=1.12258082 matched_error=-4.72e-05 D=-0.200962 inferred_D=-0.201573 centered_D=-0.201863 drift=-0.009708/-0.000000
+tau=+0 M= 100000 scaled=1.09503256 corrected=1.09489277 matched_error=-1.14e-05 D=-0.200962 inferred_D=-0.201233 centered_D=-0.201324 drift=-0.005412/-0.000000
+tau=+0 M= 400000 scaled=1.07391615 corrected=1.07387034 matched_error=-2.84e-06 D=-0.200962 inferred_D=-0.201079 centered_D=-0.201107 drift=-0.002927/-0.000000
+tau=+0 M=1600000 scaled=1.05776561 corrected=1.05775084 matched_error=-8.26e-07 D=-0.200962 inferred_D=-0.201011 centered_D=-0.201020 drift=-0.001544/-0.000000
+tau=+2 M=  25000 scaled=1.06213875 corrected=1.00508650 matched_error=-3.74e-05 D=-0.009314 inferred_D=-0.107669 centered_D=-0.010577 drift=-1.562673/-1.618681
+tau=+2 M= 100000 scaled=1.03971569 corrected=1.00403292 matched_error=-8.91e-06 D=-0.009314 inferred_D=-0.088573 centered_D=-0.010088 drift=-1.586583/-1.618681
+tau=+2 M= 400000 scaled=1.02555197 corrected=1.00319827 matched_error=-2.18e-06 D=-0.009314 inferred_D=-0.072789 centered_D=-0.009792 drift=-1.600878/-1.618681
+tau=+2 M=1600000 scaled=1.01655984 corrected=1.00253680 matched_error=-5.99e-07 D=-0.009314 inferred_D=-0.059960 centered_D=-0.009610 drift=-1.609345/-1.618681
