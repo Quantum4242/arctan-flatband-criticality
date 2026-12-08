@@ -15,11 +15,17 @@ def Recurs (b : State) (f : State) : Prop :=
 
 def casoratian (f g : State) (n : ℤ) : ℂ := f n * g (n + 1) - f (n + 1) * g n
 
-theorem casoratian_step (b c f g : State) (hf : Recurs b f) (hg : Recurs c g) (n : ℤ) :
+theorem casoratian_step_at (b c f g : State) (n : ℤ)
+    (hf : f (n + 1) + f (n - 1) = b n * f n)
+    (hg : g (n + 1) + g (n - 1) = c n * g n) :
     casoratian f g n - casoratian f g (n - 1) = (c n - b n) * f n * g n := by
   unfold casoratian
   rw [show n - 1 + 1 = n by omega]
-  linear_combination f n * hg n - g n * hf n
+  linear_combination f n * hg - g n * hf
+
+theorem casoratian_step (b c f g : State) (hf : Recurs b f) (hg : Recurs c g) (n : ℤ) :
+    casoratian f g n - casoratian f g (n - 1) = (c n - b n) * f n * g n :=
+  casoratian_step_at b c f g n (hf n) (hg n)
 
 theorem recurs_unique (b f g : State) (hf : Recurs b f) (hg : Recurs b g)
     (h0 : f 0 = g 0) (h1 : f 1 = g 1) : f = g := by
@@ -84,6 +90,7 @@ theorem casoratian_zero (b : State) (f g : FiberSpace) (hf : Recurs b f) (hg : R
     | succ n ih => rw [Int.natCast_succ, hstep, ih]
   have hinj : Function.Injective (fun n : ℕ ↦ (n : ℤ)) := by
     intro m n h
+    change (m : ℤ) = (n : ℤ) at h
     exact_mod_cast h
   have hinj' : Function.Injective (fun n : ℕ ↦ (n : ℤ) + 1) := by
     intro m n h
@@ -96,6 +103,70 @@ theorem casoratian_zero (b : State) (f g : FiberSpace) (hf : Recurs b f) (hg : R
     change Tendsto (fun n : ℕ ↦ casoratian f g n) atTop (𝓝 0) at ht
     rwa [hfun] at ht
   exact tendsto_nhds_unique tendsto_const_nhds hzero
+
+
+/-- Mixed Casoratian at a cut, obtained by summing the recurrence defect on
+the entire right tail. Both recurrences are required only past the cut. -/
+theorem casoratian_right_defect (b c : State) (f g : FiberSpace) (N : ℤ) (C : ℝ)
+    (hf : ∀ n > N, f (n + 1) + f (n - 1) = b n * f n)
+    (hg : ∀ n > N, g (n + 1) + g (n - 1) = c n * g n)
+    (hC : 0 ≤ C) (hb : ∀ n > N, ‖b n - c n‖ ≤ C) :
+    HasSum (fun j : ℕ ↦ (b (N + j + 1) - c (N + j + 1)) * f (N + j + 1) * g (N + j + 1))
+      (casoratian f g N) ∧
+    ‖casoratian f g N‖ ≤ C / 2 * ∑' j : ℕ, (‖f (N + j + 1)‖ ^ 2 + ‖g (N + j + 1)‖ ^ 2) := by
+  let e (j : ℕ) := N + (j : ℤ) + 1
+  let F (j : ℕ) := (b (e j) - c (e j)) * f (e j) * g (e j)
+  let M (j : ℕ) := C / 2 * (‖f (e j)‖ ^ 2 + ‖g (e j)‖ ^ 2)
+  have he : Function.Injective e := by intro i j h; dsimp [e] at h; omega
+  have hfs : Summable (fun j ↦ ‖f (e j)‖ ^ (2 : ℕ)) :=
+    ((mem_squareSummable (f : State)).mp (lp.memℓp f)).comp_injective he
+  have hgs : Summable (fun j ↦ ‖g (e j)‖ ^ (2 : ℕ)) :=
+    ((mem_squareSummable (g : State)).mp (lp.memℓp g)).comp_injective he
+  have hM : Summable M := (hfs.add hgs).mul_left _
+  have hB (j : ℕ) : ‖F j‖ ≤ M j := by
+    have hj : N < e j := by dsimp [e]; omega
+    have hprod := mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (hb (e j) hj) (norm_nonneg (f (e j)))) (norm_nonneg (g (e j)))
+    have hs := mul_nonneg hC (sq_nonneg (‖f (e j)‖ - ‖g (e j)‖))
+    dsimp only [F, M]
+    rw [norm_mul, norm_mul]
+    nlinarith only [hprod, hs]
+  have hnF : Summable (fun j ↦ ‖F j‖) :=
+    hM.of_nonneg_of_le (fun _ ↦ norm_nonneg _) hB
+  have hF := hnF.of_norm
+  have htel (m : ℕ) :
+      (∑ j ∈ Finset.range m, F j) = casoratian f g N - casoratian f g (N + m) := by
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [Finset.sum_range_succ, ih]
+      have hj : N < e m := by dsimp [e]; omega
+      have h := casoratian_step_at b c f g (e m) (hf (e m) hj) (hg (e m) hj)
+      have h₁ : e m - 1 = N + (m : ℤ) := by dsimp [e]; omega
+      have h₂ : N + (m.succ : ℤ) = e m := by dsimp [e]; omega
+      rw [h₁] at h
+      rw [h₂]
+      dsimp only [F]
+      linear_combination h
+  have h0 : Tendsto (fun j : ℕ ↦ casoratian f g (N + j)) atTop (𝓝 0) := by
+    have hN : Function.Injective (fun j : ℕ ↦ N + (j : ℤ)) := by
+      intro i j h
+      change N + (i : ℤ) = N + (j : ℤ) at h
+      exact_mod_cast add_left_cancel h
+    have ht := ((tendsToZero_along f _ hN).mul (tendsToZero_along g e he)).sub
+      ((tendsToZero_along f e he).mul (tendsToZero_along g _ hN))
+    simpa only [casoratian, e, mul_zero, sub_self] using ht
+  have hlim : Tendsto (fun m : ℕ ↦ ∑ j ∈ Finset.range m, F j) atTop (𝓝 (casoratian f g N)) := by
+    have h := tendsto_const_nhds.sub h0
+    rw [sub_zero] at h
+    simpa only [htel] using h
+  have hsum : (∑' j, F j) = casoratian f g N :=
+    tendsto_nhds_unique hF.hasSum.tendsto_sum_nat hlim
+  refine ⟨hsum ▸ hF.hasSum, ?_⟩
+  change ‖casoratian f g N‖ ≤ C / 2 * ∑' j, (‖f (e j)‖ ^ 2 + ‖g (e j)‖ ^ 2)
+  rw [← hsum]
+  exact (norm_tsum_le_tsum_norm hnF).trans ((hnF.tsum_le_tsum hB hM).trans_eq
+    ((hfs.add hgs).tsum_mul_left _))
 
 /-- Every square-summable eigenvector is proportional to any nonzero eigenvector
 at the same energy, including zero energy. -/

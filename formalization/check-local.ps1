@@ -18,10 +18,18 @@ $previousLeanPath = $env:LEAN_PATH
 $env:LEAN_PATH = $paths -join [IO.Path]::PathSeparator
 Push-Location -LiteralPath $PSScriptRoot
 try {
-    foreach ($module in @('Model', 'Hilbert', 'Recurrence')) {
+    foreach ($module in @('Model', 'Hilbert', 'Recurrence', 'Tail', 'Threshold',
+            'Compact', 'Fredholm', 'Isolation', 'WeylBands', 'Symmetry',
+            'SpectralGapBound', 'Variational', 'Lattice', 'Quasimodes',
+            'FourierParseval', 'KernelProjectionLimit', 'LatticeSpectrum', 'FourierMoments',
+            'DiagonalCFC', 'ZeroBand')) {
         & $leanExe -DwarningAsError=true -o (Join-Path $libBuild "$module.olean") "Arctan/$module.lean"
         if ($LASTEXITCODE -ne 0) { throw "Lean failed in $module" }
     }
+    & $leanExe -DwarningAsError=true -o (Join-Path $build 'Arctan.olean') 'Arctan.lean'
+    if ($LASTEXITCODE -ne 0) { throw 'Lean failed in Arctan' }
+    & $leanExe -DwarningAsError=true 'Arctan/Audit.lean'
+    if ($LASTEXITCODE -ne 0) { throw 'Lean failed in the axiom audit' }
 } finally {
     Pop-Location
     $env:LEAN_PATH = $previousLeanPath

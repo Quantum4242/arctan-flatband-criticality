@@ -1,0 +1,25 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Audited 261 Arctan declarations; only standard Lean axioms allowed.
+'Arctan.cartesian_rotated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.rotated_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.unitaryGauge_intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.hamiltonian_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.eigenspace_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.zero_hopping_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.supercritical_right_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.supercritical_zero_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.zero_mode_iff_supercritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.paper_zero_mode_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.multiplier_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.defectDiagonal_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.hamiltonian_sub_energy_fredholm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.supercritical_zero_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.outside_bands_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.essentialSpectrum_eq_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.supercritical_gap_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.supercritical_gap_eigen_of_lt_band' depends on axioms: [propext, Classical.choice, Quot.sound]

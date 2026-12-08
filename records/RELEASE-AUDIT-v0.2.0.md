@@ -1,0 +1,10 @@
+# v0.2.0 packaging audit — 2026-12-08
+
+Scope: Lean spectral-theory milestone, not a revision of the scientific manuscripts. Source: supplied `new-chat(2).zip`, Arctan formalization only. SHA-256 of source ZIP: `61c2f65fd53a06b28aef6540622fa373ae98d5e5bc04afcead59456f07d5131e`.
+
+- ZIP CRC checks passed for input and baseline. Preserved all 23 `Arctan/*.lean` source files (20 audited mathematical modules, 2 outside the audit, 1 audit module) and the root, pinned toolchain, Mathlib lockfile, build script, and all six original verification logs byte-for-byte. Root and Audit module list are unchanged.
+- Inspected latest `verification-zero-band.txt`: 500 declarations reported audited, 45 explicitly printed declarations list only the three standard axioms. Audit source enumerates 20 modules and rejects any other transitive axiom. No independent Lean execution was performed here. Source text scanning and prebuilt `.olean` files are not independent verification.
+- `ZeroBandTrace.lean` and `CoulombTailEstimates.lean` have corresponding `.olean` files in the input but are not imported by the root or listed in the formal audit/build. Preserve as additional source, do not count toward the audited milestone. Generated binaries and `.lake` scratch files are excluded.
+- Preserved all 76 previous research, paper, figure, and numeric files byte-for-byte. The original research SHA-256 manifest checks out. Incoming frozen research comparison: 52/52 identical; differing files: none; missing: none. The public baseline research takes precedence, so no scientific source was replaced.
+- Repaired the progress file relative path and appended a dated audit-scope note; updated README files, documentation, version, changelog and formalization manifest. AI assistance disclosure and CLS35 links retained. No license or author added.
+- No fresh Lean build, complete mathematical proof review, numerical rerun, or external peer review is claimed. The earlier release audit is retained as historical provenance.

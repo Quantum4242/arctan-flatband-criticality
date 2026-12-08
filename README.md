@@ -1,6 +1,6 @@
 # Critical localization and spectral scaling of an anisotropic arctangent flat-band lattice
 
-**Research archive v0.1.0 · December 2026** · [中文说明](README.zh-CN.md)
+**Research archive v0.2.0 · December 2026** · [中文说明](README.zh-CN.md)
 
 This project develops an analytical critical spectral theory for the nearest-neighbor square lattice with an anisotropic arctangent onsite potential, as specified in Eqs. (12) and (19) of A. Mallick and A. Andreanov, *Physical Review B* **111**, 014201 (2025), [DOI](https://doi.org/10.1103/PhysRevB.111.014201), [arXiv:2409.11336](https://arxiv.org/abs/2409.11336). It addresses the arctangent localization problem discussed in Sec. IV.B, not the classification of every bounded anisotropic potential.
 
@@ -14,6 +14,12 @@ This work was completed with the assistance of OpenAI Codex.
 - [中文论文 (PDF)](papers/paper-zh.pdf) · [LaTeX](papers/paper-zh.tex)
 - [Detailed research proofs, original scripts and logs](research/README.md)
 - [Results and verification map](docs/RESULTS.md) · [Reproduction](docs/REPRODUCIBILITY.md) · [Literature and scope](docs/LITERATURE.md)
+
+## Lean milestone (v0.2.0)
+
+The supplied Lean 4.36.0 audit reports **20 mathematical modules and 500 declarations**, with only `propext`, `Classical.choice`, and `Quot.sound` as transitive axioms. This includes the exact fiber localization threshold, essential spectral bands, isolated simple first positive eigenvalue below the band, gap variational principle and concavity, the physical two-dimensional spectrum as the union of fiber spectra, and an actual square-summable two-dimensional zero eigenstate for every positive coupling. The two-dimensional zero eigenvalue is isolated exactly for $\lambda>8/\pi$. The diagonal kernel-projection Fourier identity is also audited. See [theorem and audit map](formalization/README.md) and [supplied audit log](formalization/verification-zero-band.txt).
+
+The new exact total zero-band weight and Coulomb-tail helper source modules are preserved separately from the recorded audit. The asymptotic results below remain analytical research, not audited Lean theorems.
 
 ## Model and principal conclusions
 
@@ -31,7 +37,7 @@ Write $c_0=4\xi/\pi$, $\epsilon=\lambda/(4J/\pi)-1$, $d=\lambda\pi/4-J$ and $\de
 $$ \Delta^2=\frac{32d^3}{c_0^2J}\left[1-\left(\frac{5}{2J}+\frac{10}{c_0^2J}\right)d+O(d^{3/2}\log(1/d))\right]. $$
 
 - For every fixed $\xi>0$, sufficiently close to the transition on the supercritical side, the two-dimensional minimum is uniquely at $k=0$. The curvature satisfies $K_\delta\sim(3\sqrt{2}/c_0)\sqrt\delta$. A separate strong-coupling theorem is also recorded; the entire intermediate coupling interval is not classified.
-- At the scale $E_*=8\sqrt{2}\,\delta^{3/2}/c_0$, the integrated positive spectral count per transverse cell below energy $xE_*$ (denoted $N_\delta(xE_*)$) satisfies
+- At the scale $E_*=8\sqrt{2}\,\delta^{3/2}/c_0$, the integrated positive spectral count per transverse cell below energy $xE_*$ satisfies
 
 $$ \frac{N_\delta(xE_*)}{\sqrt\delta}\longrightarrow\frac1\pi\sum_{1\le j<x}\sqrt{8[(x/j)^{2/3}-1]}. $$
 
@@ -45,7 +51,7 @@ The illustrations use analytic curves, original discrete finite-chain computatio
 
 ## Verification status and limitations
 
-The supplied analytical proof records include a project-internal scientific closure audit. Two narrow $\xi=5$ coupling intervals have separate interval-computation certificates; other plotted computations are floating-point checks. The new figures are reproducible from their included script and CSV files. **The Lean development is partial**, covering foundational model and recurrence infrastructure; it has not been independently built in this packaging environment, and the main critical asymptotic theorems are not claimed to be formally verified. See [formalization status](formalization/README.md).
+The supplied analytical proof records include a project-internal scientific closure audit. Two narrow $\xi=5$ coupling intervals have separate interval-computation certificates; other plotted computations are floating-point checks. The new figures are reproducible from their included script and CSV files. **The Lean development is partial**; the supplied audit now covers the localization transition and two-dimensional spectral theory. No independent Lean build was performed during this packaging step; the critical asymptotic theorems are not yet covered by that audit. See [formalization status](formalization/README.md).
 
 This archive is not a peer-reviewed publication or a complete priority certification. Standard Airy and Coulomb–Pollaczek methods and previously published constants are attributed in the manuscripts. The explicit size of the analytic pinning neighborhood and full-coupling uniqueness remain open here.
 
@@ -63,8 +69,8 @@ The present follow-up addresses a different question posed in Sec. IV.B: the loc
 | `figures/` | Six two-panel vector figures, two README previews |
 | `numerics/` | Figure-generation program, CSV data, dependencies |
 | `research/` | Unchanged supplied analytical notes, scripts and logs |
-| `formalization/` | Supplied partial Lean source snapshot |
+| `formalization/` | Audited spectral-theory snapshot, two additional source modules, logs and dependency lock |
 | `records/` | Historical handoff, integrity hashes and release audit |
 | `docs/` | Results, reproducibility, literature and scope |
 
-For reference, cite the manuscript title, version 0.1.0 and the public repository URL/commit or release identifier after publication. Author and license information has intentionally not been assigned in this archive.
+For reference, cite the manuscript title, version 0.2.0 and the public repository URL/commit or release identifier after publication. Author and license information has intentionally not been assigned in this archive.

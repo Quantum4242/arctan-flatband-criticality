@@ -89,6 +89,9 @@ private theorem shift_inner (n : ℤ) (f g : FiberSpace) :
   have h := (Equiv.addRight (-n)).tsum_eq (fun i : ℤ ↦ ⟪f (i + n), g i⟫_ℂ)
   simpa [add_assoc] using h.symm
 
+private theorem star_real (x : ℝ) : starRingEnd ℂ (x : ℂ) = (x : ℂ) :=
+  RCLike.conj_ofReal x
+
 private theorem diagonal_inner (lam ξ : ℝ) (f g : FiberSpace) :
     ⟪diagonal lam ξ f, g⟫_ℂ = ⟪f, diagonal lam ξ g⟫_ℂ := by
   rw [lp.inner_eq_tsum, lp.inner_eq_tsum]
@@ -96,14 +99,14 @@ private theorem diagonal_inner (lam ξ : ℝ) (f g : FiberSpace) :
   intro i
   change ⟪(potential lam ξ i : ℂ) • f i, g i⟫_ℂ =
     ⟪f i, (potential lam ξ i : ℂ) • g i⟫_ℂ
-  rw [inner_smul_real_left, inner_smul_real_right]
+  rw [inner_smul_left, inner_smul_right, star_real]
 
 theorem hamiltonian_selfAdjoint (lam ξ J : ℝ) : IsSelfAdjoint (hamiltonian lam ξ J) := by
   rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric]
   intro f g
   change ⟪hamiltonian lam ξ J f, g⟫_ℂ = ⟪f, hamiltonian lam ξ J g⟫_ℂ
   simp only [hamiltonian, sub_apply, smul_apply, add_apply, inner_sub_left, inner_sub_right,
-    inner_smul_real_left, inner_smul_real_right, inner_add_left, inner_add_right,
+    inner_smul_left, inner_smul_right, star_real, inner_add_left, inner_add_right,
     diagonal_inner, shift_inner, neg_neg]
   rw [add_comm ⟪f, shift (-1) g⟫_ℂ ⟪f, shift 1 g⟫_ℂ]
 

@@ -92,7 +92,7 @@ def jacobi (lam ξ J : ℝ) (f : State) (z : ℤ) : ℂ :=
 
 def gauge (k : ℝ) (f : State) (z : ℤ) : ℂ := phase (-k / 2) z * f z
 
-private theorem hop_gauge (k : ℝ) (n : ℤ) (hn : n = 1 ∨ n = -1) :
+theorem hop_gauge (k : ℝ) (n : ℤ) (hn : n = 1 ∨ n = -1) :
     (1 + phase k n) * phase (-k / 2) n = (2 * Real.cos (k / 2) : ℝ) := by
   have hc : (↑(2 * Real.cos (k / 2)) : ℂ) =
       Complex.exp ((k : ℂ) / 2 * Complex.I) +
@@ -117,6 +117,12 @@ theorem paperFiber_gauge (lam ξ k : ℝ) (f : State) :
   ring
 
 def hopping (k : ℝ) : ℝ := 2 * |Real.cos (k / 2)|
+
+theorem norm_paper_hopping (k : ℝ) : ‖1 + phase k 1‖ = hopping k := by
+  have h := congrArg norm (hop_gauge k 1 (Or.inl rfl))
+  rw [norm_mul, norm_phase, mul_one, Complex.norm_real, Real.norm_eq_abs, abs_mul,
+    abs_of_pos (by norm_num : (0 : ℝ) < 2)] at h
+  exact h
 
 theorem hopping_eq (k : ℝ) (hk : k ∈ Set.Icc (-Real.pi) Real.pi) :
     hopping k = 2 * Real.cos (k / 2) := by

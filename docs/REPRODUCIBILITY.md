@@ -29,3 +29,11 @@ sha256sum -c ../records/RESEARCH_SHA256SUMS.txt
 ```
 
 See [paper build instructions](../papers/README.md) and [Lean status](../formalization/README.md). The release audit records exactly which checks were performed during packaging.
+
+## Lean v0.2.0
+
+See [formalization README](../formalization/README.md) for the pinned Lean/Mathlib environment and build commands. The original local audit covers 20 mathematical modules and 500 declarations; two additional source modules are outside that audit. From the repository root, verify the packaged snapshot with:
+
+```sh
+sha256sum -c records/FORMALIZATION_SHA256SUMS.txt
+```

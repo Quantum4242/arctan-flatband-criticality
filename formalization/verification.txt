@@ -1,0 +1,11 @@
+Audited 158 Arctan declarations; only standard Lean axioms allowed.
+'Arctan.cartesian_rotated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.rotated_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.unitaryGauge_intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.hamiltonian_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.eigenspace_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.zero_hopping_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.supercritical_right_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.supercritical_zero_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.zero_mode_iff_supercritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arctan.paper_zero_mode_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
