@@ -2,11 +2,11 @@
 
 **研究归档 v0.2.0 · 2026年12月** · [English](README.md)
 
-本项目直接研究 Mallick 与 Andreanov, *Phys. Rev. B* **111**, 014201 (2025) 中式 (12)、(19) 所指定的最近邻 $(1,1)$ 反正切势模型，回应原论文第 IV.B 节的有界反正切势局域化转变解析问题。[DOI](https://doi.org/10.1103/PhysRevB.111.014201) · [原文预印本](https://arxiv.org/abs/2409.11336)。
+## 摘要
 
-## AI 辅助声明
+Mallick 和 Andreanov 在 [*Phys. Rev. B* **111**, 014201 (2025)](https://doi.org/10.1103/PhysRevB.111.014201) 中通过数值计算发现，有界各向异性势下的零能平带本征态沿势场方向发生局域化—退局域化转变。本文针对原文式 (12)、(19) 所给出的 $(1,1)$ 方向最近邻反正切势方格晶格（[原文第 IV.B 节](https://arxiv.org/html/2409.11336v2#S4.SS2)），建立该转变的解析理论。证明场方向平方可和零模存在的充要条件为 $\lambda>(8/\pi)|\cos(k/2)|$，其中 $\lambda>0$ 为以跃迁振幅为单位的势强，$k$ 为横向动量。无限二维晶格在任意正耦合下均存在零能本征态，但仅当 $\lambda>8/\pi$ 时零能谱点与其余谱隔离。在局域侧趋近临界点时，激发谱隙服从 $3/2$ 次幂律，逆参与率服从带对数修正的线性标度律。进一步利用离散 Coulomb 参照与转折点分析，导出谱隙高阶展开及有限尺寸渐近规律。上述结果定量刻画了局域化转变的相界、本征态及低能谱的临界行为。
 
-本研究工作由 OpenAI Codex 辅助完成。
+精确局域化阈值与二维谱论已纳入随工程提供的 Lean 4 审计；临界渐近结果的解析证明与验证范围见下文。
 
 ## 论文及研究材料
 
@@ -14,12 +14,6 @@
 - [英文论文 PDF](papers/paper-en.pdf) · [英文 LaTeX 源码](papers/paper-en.tex)
 - [完整研究记录、证明及原始程序](research/README.md) · [科学结项审计](research/scientific-closure-audit.md)
 - [成果与证明映射](docs/RESULTS.md) · [复现指南](docs/REPRODUCIBILITY.md) · [文献与范围](docs/LITERATURE.md)
-
-## Lean 形式化里程碑（v0.2.0）
-
-随工程提供的 Lean 4.36.0 审计日志记录 **20 个数学模块、500 个声明**，传递公理仅为 `propext`、`Classical.choice` 和 `Quot.sound`。已审计范围包括无限链零模阈值、本质谱、严格低于本质谱带底的简单第一正本征值、谱隙变分原理及凹性、实际二维全谱与纤维谱并集的等式、任意正耦合下的二维平方可和零模，以及零能点谱恰在 $\lambda>8/\pi$ 时隔离。逐格点核投影 Fourier 积分等式也在审计范围内。
-
-[形式化定理与源码映射](formalization/README.md) · [原始公理审计日志](formalization/verification-zero-band.txt) · [累计进度](formalization/PROGRESS.md)。精确零平带总权重与 Coulomb 尾部辅助估计的源码亦已保存，但未纳入这次 500 声明审计。下文的临界渐近成果仍属于解析研究，不作为本次 Lean 已审计定理。
 
 ## 主要成果
 
@@ -47,6 +41,12 @@ $$ \frac{N_\delta(xE_*)}{\sqrt\delta}\longrightarrow\frac1\pi\sum_{1\le j<x}\sqr
 
 ![二维低能谱与积分态数](figures/06_transverse.png)
 
+## Lean 形式化里程碑（v0.2.0）
+
+随工程提供的 Lean 4.36.0 审计日志记录 **20 个数学模块、500 个声明**，传递公理仅为 `propext`、`Classical.choice` 和 `Quot.sound`。已审计范围包括无限链零模阈值、本质谱、严格低于本质谱带底的简单第一正本征值、谱隙变分原理及凹性、实际二维全谱与纤维谱并集的等式、任意正耦合下的二维平方可和零模，以及零能点谱恰在 $\lambda>8/\pi$ 时隔离。逐格点核投影 Fourier 积分等式也在审计范围内。
+
+[形式化定理与源码映射](formalization/README.md) · [原始公理审计日志](formalization/verification-zero-band.txt) · [累计进度](formalization/PROGRESS.md)。精确零平带总权重与 Coulomb 尾部辅助估计的源码亦已保存，但未纳入这次 500 声明审计。下文的临界渐近成果仍属于解析研究，不作为本次 Lean 已审计定理。
+
 ## 证明与验证状态
 
 解析证明及项目内部结项审计完整保存在 `research/`；两段窄耦合区间另有计算机辅助区间证书，其余数值对照是浮点有限链计算。新配图有独立绘图程序和 CSV 数据。Lean 已推进至局域化阈值与二维谱论，**临界渐近定理尚未纳入已记录的全工程审计**。本次整理保留原环境的编译与审计日志，未独立重新编译。详见[形式化状态](formalization/README.md)。
@@ -60,3 +60,7 @@ $$ \frac{N_\delta(xE_*)}{\sqrt\delta}\longrightarrow\frac1\pi\sum_{1\le j<x}\sqr
 本项目则针对原论文指定的最近邻反正切模型，研究场方向平方可和性、局域化临界行为与谱隔离。两者是同一文献背景下的互补研究，不是同一模型的版本迭代；原 CLS35 的 Lean 验证不认证本项目的临界谱结论，本项目亦不主张反正切模型存在完整二维实空间 CLS。
 
 论文未填写作者、单位、邮箱；引用可暂以题名、版本号及发布后的仓库链接或提交号标识。归档未自行选定授权许可。
+
+## AI 辅助声明
+
+本研究工作由 OpenAI Codex 辅助完成。

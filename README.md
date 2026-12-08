@@ -2,11 +2,11 @@
 
 **Research archive v0.2.0 · December 2026** · [中文说明](README.zh-CN.md)
 
-This project develops an analytical critical spectral theory for the nearest-neighbor square lattice with an anisotropic arctangent onsite potential, as specified in Eqs. (12) and (19) of A. Mallick and A. Andreanov, *Physical Review B* **111**, 014201 (2025), [DOI](https://doi.org/10.1103/PhysRevB.111.014201), [arXiv:2409.11336](https://arxiv.org/abs/2409.11336). It addresses the arctangent localization problem discussed in Sec. IV.B, not the classification of every bounded anisotropic potential.
+## Abstract
 
-## AI assistance
+The localization–delocalization transition of zero-energy flat-band states in a bounded anisotropic potential was identified numerically by Mallick and Andreanov [*Phys. Rev. B* **111**, 014201 (2025)](https://doi.org/10.1103/PhysRevB.111.014201). Here we establish an analytical theory of this transition for their nearest-neighbor square-lattice model with an arctangent potential along the $(1,1)$ direction (Eqs. 12 and 19; [Sec. IV.B](https://arxiv.org/html/2409.11336v2#S4.SS2)). We prove that a square-summable zero mode along the potential direction exists precisely for $\lambda>(8/\pi)|\cos(k/2)|$, where $\lambda>0$ is the potential strength in units of the hopping and $k$ is the transverse momentum. In the infinite two-dimensional lattice, the zero-energy eigenspace persists at every positive coupling, but is spectrally isolated only for $\lambda>8/\pi$. On approaching the transition from the localized side, the analysis yields a $3/2$ power law for the excitation gap and a logarithmically corrected linear law for the inverse participation ratio. Discrete Coulomb comparison and turning-point analysis provide higher-order gap and finite-size asymptotics. These results characterize both the location of the transition and the critical behavior of the eigenstates and low-energy spectrum.
 
-This work was completed with the assistance of OpenAI Codex.
+The exact localization threshold and two-dimensional spectral characterization are covered by the supplied Lean 4 audit; the critical asymptotics are analytical results with the verification scope described below.
 
 ## Manuscripts
 
@@ -14,12 +14,6 @@ This work was completed with the assistance of OpenAI Codex.
 - [中文论文 (PDF)](papers/paper-zh.pdf) · [LaTeX](papers/paper-zh.tex)
 - [Detailed research proofs, original scripts and logs](research/README.md)
 - [Results and verification map](docs/RESULTS.md) · [Reproduction](docs/REPRODUCIBILITY.md) · [Literature and scope](docs/LITERATURE.md)
-
-## Lean milestone (v0.2.0)
-
-The supplied Lean 4.36.0 audit reports **20 mathematical modules and 500 declarations**, with only `propext`, `Classical.choice`, and `Quot.sound` as transitive axioms. This includes the exact fiber localization threshold, essential spectral bands, isolated simple first positive eigenvalue below the band, gap variational principle and concavity, the physical two-dimensional spectrum as the union of fiber spectra, and an actual square-summable two-dimensional zero eigenstate for every positive coupling. The two-dimensional zero eigenvalue is isolated exactly for $\lambda>8/\pi$. The diagonal kernel-projection Fourier identity is also audited. See [theorem and audit map](formalization/README.md) and [supplied audit log](formalization/verification-zero-band.txt).
-
-The new exact total zero-band weight and Coulomb-tail helper source modules are preserved separately from the recorded audit. The asymptotic results below remain analytical research, not audited Lean theorems.
 
 ## Model and principal conclusions
 
@@ -49,6 +43,12 @@ $$ \frac{N_\delta(xE_*)}{\sqrt\delta}\longrightarrow\frac1\pi\sum_{1\le j<x}\sqr
 
 The illustrations use analytic curves, original discrete finite-chain computations, and preserved numerical logs, with their origins specified in the paper captions.
 
+## Lean milestone (v0.2.0)
+
+The supplied Lean 4.36.0 audit reports **20 mathematical modules and 500 declarations**, with only `propext`, `Classical.choice`, and `Quot.sound` as transitive axioms. This includes the exact fiber localization threshold, essential spectral bands, isolated simple first positive eigenvalue below the band, gap variational principle and concavity, the physical two-dimensional spectrum as the union of fiber spectra, and an actual square-summable two-dimensional zero eigenstate for every positive coupling. The two-dimensional zero eigenvalue is isolated exactly for $\lambda>8/\pi$. The diagonal kernel-projection Fourier identity is also audited. See [theorem and audit map](formalization/README.md) and [supplied audit log](formalization/verification-zero-band.txt).
+
+The new exact total zero-band weight and Coulomb-tail helper source modules are preserved separately from the recorded audit. The asymptotic results below remain analytical research, not audited Lean theorems.
+
 ## Verification status and limitations
 
 The supplied analytical proof records include a project-internal scientific closure audit. Two narrow $\xi=5$ coupling intervals have separate interval-computation certificates; other plotted computations are floating-point checks. The new figures are reproducible from their included script and CSV files. **The Lean development is partial**; the supplied audit now covers the localization transition and two-dimensional spectral theory. No independent Lean build was performed during this packaging step; the critical asymptotic theorems are not yet covered by that audit. See [formalization status](formalization/README.md).
@@ -74,3 +74,7 @@ The present follow-up addresses a different question posed in Sec. IV.B: the loc
 | `docs/` | Results, reproducibility, literature and scope |
 
 For reference, cite the manuscript title, version 0.2.0 and the public repository URL/commit or release identifier after publication. Author and license information has intentionally not been assigned in this archive.
+
+## AI assistance
+
+This work was completed with the assistance of OpenAI Codex.
